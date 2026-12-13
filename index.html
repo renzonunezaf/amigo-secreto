@@ -108,6 +108,12 @@ h1{font-size:clamp(50px,9vw,112px);font-weight:800;letter-spacing:-.015em;backgr
 @keyframes mece{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
 
 /* Cerros */
+/* Poste del cruce Los Zorzales y Los Mirlos, de pie en la nieve entre las casas */
+.poste{position:absolute;z-index:-1;left:clamp(14px,35vw,640px);bottom:clamp(2px,2.200vw,44px);height:clamp(150px,21vw,330px);aspect-ratio:304/640}
+@media(max-width:800px){.poste{left:auto;right:30%;bottom:2px;height:clamp(140px,40vw,190px)}}
+.poste img{position:relative;display:block;width:100%;height:100%;filter:drop-shadow(4px 8px 6px #0b1d4266)}
+.farol{position:absolute;left:50.500%;top:11%;width:90%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,#ffe08acc 0,#ffd26a55 30%,transparent 68%);animation:farol 3.400s ease-in-out infinite}
+@keyframes farol{0%,100%{opacity:.75;scale:.94}45%{opacity:1;scale:1.06}60%{opacity:.85}}
 .escena{position:absolute;left:0;right:0;bottom:-1px;height:clamp(210px,43vw,640px);z-index:-1;background:linear-gradient(180deg,transparent 80%,#f7fbff 99%),url(img/escena.webp) center bottom/cover no-repeat;-webkit-mask:linear-gradient(180deg,transparent 0,#000 42%);mask:linear-gradient(180deg,transparent 0,#000 42%)}
 
 /* ---------- Pasos (sobre la nieve) ---------- */
@@ -360,6 +366,7 @@ dialog::backdrop{background:#030d08d9;backdrop-filter:blur(3px)}
   </div>
  </div>
  <div class="escena" aria-hidden="true"></div>
+ <div class="poste"><span class="farol" aria-hidden="true"></span><img src="img/poste.webp" width="304" height="640" alt="Poste del cruce de las calles Los Zorzales y Los Mirlos" loading="lazy"></div>
 </header>
 
 <section class="pasos-b">
@@ -735,7 +742,7 @@ setInterval(()=>{if(!document.hidden&&!dlg.open&&!vdlg.open)cargar()},20000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)cargar()});
 
 /* ---------- Versión: si se publicó una más nueva, la página se recarga sola ---------- */
-const V="20261213-003219";
+const V="20261213-004431";
 async function version(){
  try{
   const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;
