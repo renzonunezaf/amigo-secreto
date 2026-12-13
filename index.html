@@ -540,6 +540,22 @@ render();cargar();
 setInterval(()=>{if(!document.hidden&&!dlg.open)cargar()},20000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)cargar()});
 
+/* ---------- Versión: si se publicó una más nueva, la página se recarga sola ---------- */
+const V="20261212-234954";
+async function version(){
+ try{
+  const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;
+  const n=String((await r.json()).v||"");if(!n||n===V||dlg.open)return;
+  let ya=null;try{ya=sessionStorage.getItem("as26-ver")}catch(e){}
+  if(ya===n)return;                                   /* ya se intentó con esta versión: sin bucles */
+  try{sessionStorage.setItem("as26-ver",n)}catch(e){}
+  location.replace(location.pathname+"?v="+encodeURIComponent(n));
+ }catch(e){}
+}
+setInterval(()=>{if(!document.hidden)version()},60000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)version()});
+dlg.addEventListener("close",()=>setTimeout(version,1500));
+
 /* ---------- Nieve, confeti y chispas ---------- */
 const cv=$("#nieve"),cx=cv.getContext("2d"),fv=$("#fiesta"),fx=fv.getContext("2d");
 let W=0,Hh=0,fl=[],bits=[],running=false,viento=0;
