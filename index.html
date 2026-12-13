@@ -8,6 +8,11 @@
 <meta property="og:title" content="Amigo secreto · Navidad en familia">
 <meta property="og:description" content="Toca tu nombre y elige tres regalos que te encantaría recibir.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://renzonunezaf.github.io/amigo-secreto/">
+<meta property="og:image" content="https://renzonunezaf.github.io/amigo-secreto/img/portada.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#050f24">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='9' width='18' height='12' rx='2' fill='%23d62839'/%3E%3Crect x='2' y='7' width='20' height='4' rx='1.5' fill='%23ef4b5b'/%3E%3Crect x='10.5' y='7' width='3' height='14' fill='%23f6c453'/%3E%3Cpath d='M12 7C10 3 6.500 4 8.500 7M12 7c2-4 5.500-3 3.500 0' stroke='%23f6c453' stroke-width='2' fill='none'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,19 +40,21 @@ button,input,a{font:inherit}
 .luz::after{content:"";position:absolute;inset:-190%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 70%,transparent) 0,transparent 64%);opacity:var(--l,1);transition:opacity .3s;pointer-events:none}
 
 /* ---------- Hero ---------- */
-.hero{position:relative;overflow:hidden;isolation:isolate;padding:clamp(86px,11vw,120px) 0 clamp(120px,15vw,210px);background:radial-gradient(60% 55% at 76% 48%,#f6c4532b,transparent 70%),radial-gradient(45% 40% at 10% 18%,#d6283926,transparent 70%),radial-gradient(40% 35% at 50% 100%,#4f7fd933,transparent 70%),linear-gradient(180deg,#040b1c 0,#0a1c3f 55%,#163a68 100%)}
+.hero{position:relative;overflow:hidden;isolation:isolate;padding:clamp(86px,11vw,120px) 0 clamp(150px,25vw,380px);background:radial-gradient(60% 55% at 76% 44%,#f6c4532b,transparent 70%),radial-gradient(45% 40% at 10% 18%,#d6283926,transparent 70%),linear-gradient(180deg,#040b1c 0,#0a1a3c 60%,#0c1c3f 100%)}
 #guirnalda{position:absolute;top:0;left:0;right:0;height:80px;z-index:4;pointer-events:none}
 #guirnalda svg{position:absolute;top:0;left:0;overflow:visible}
 .cielo{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.cielo b{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:#fff;animation:tit var(--d) ease-in-out infinite;animation-delay:var(--r)}
-@keyframes tit{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+.cielo b{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:var(--k,#fff);box-shadow:0 0 calc(var(--s)*2.2) var(--k,#fff);animation:tit var(--d) ease-in-out infinite;animation-delay:var(--r)}
+.dest{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);background:var(--k,#fff);clip-path:polygon(50% 0,57% 43%,100% 50%,57% 57%,50% 100%,43% 57%,0 50%,43% 43%);animation:dest var(--d) ease-in-out infinite;animation-delay:var(--r)}
+@keyframes dest{0%,100%{opacity:.1;scale:.45;rotate:0deg}50%{opacity:1;scale:1.15;rotate:18deg}}
+@keyframes tit{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.25)}}
 .luna{position:absolute;top:13%;left:47%;width:clamp(54px,8vw,96px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 36% 34%,#fffdf2,#f6e7b6 60%,#e8cf86);box-shadow:0 0 40px 12px #f6e7b640,0 0 120px 40px #f6e7b61f;opacity:.92}
 .luna::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 62% 30%,#d9c27c66 0 9%,transparent 10%),radial-gradient(circle at 34% 62%,#d9c27c55 0 12%,transparent 13%),radial-gradient(circle at 70% 68%,#d9c27c44 0 7%,transparent 8%)}
 .fugaz{position:absolute;top:14%;left:58%;width:130px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff);opacity:0;transform:rotate(152deg);animation:fugaz 11s ease-in 3s infinite}
 .fugaz.b{top:30%;left:30%;animation-delay:8.500s;animation-duration:17s}
 @keyframes fugaz{0%{opacity:0;translate:0 0}2%{opacity:1}9%{opacity:0;translate:-340px 180px}100%{opacity:0;translate:-340px 180px}}
-.trineo{position:absolute;top:19%;left:0;width:clamp(120px,18vw,220px);color:#0a1730;opacity:.9;animation:vuela 38s linear 6s infinite;translate:-30vw 0}
-@keyframes vuela{0%{translate:-30vw 40px}45%{translate:118vw -70px}100%{translate:118vw -70px}}
+.trineo{position:absolute;top:15%;left:0;width:clamp(150px,22vw,300px);height:auto;opacity:.92;rotate:-5deg;translate:-45vw 30px;animation:vuela 36s linear 5s infinite}
+@keyframes vuela{0%{translate:-45vw 30px}42%{translate:112vw -60px}100%{translate:112vw -60px}}
 .hero-g{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(16px,4vw,56px);align-items:center}
 .kick{font:700 clamp(22px,2.6vw,30px)/1.1 "Mountains of Christmas",Fraunces,serif;color:var(--oro);margin:0 0 6px;letter-spacing:.01em}
 h1{font-size:clamp(50px,9vw,112px);font-weight:800;letter-spacing:-.015em;background:linear-gradient(100deg,#fff4d0 0,#f6c453 28%,#fffbe8 46%,#f6c453 62%,#e8a92c 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brillo 6s linear infinite;padding-bottom:.08em;filter:drop-shadow(0 4px 18px #f6c45340)}
@@ -69,10 +76,11 @@ h1{font-size:clamp(50px,9vw,112px);font-weight:800;letter-spacing:-.015em;backgr
 
 /* Árbol */
 .pic{position:relative}
-#arbol{position:relative;width:min(100%,calc(min(66vh,580px)*.888));aspect-ratio:400/450;margin:0 auto}
-#arbol svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.rayos{position:absolute;left:50%;top:7.600%;width:46%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:repeating-conic-gradient(from 0deg,#f6c45355 0 5deg,transparent 5deg 22.500deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 68%);mask:radial-gradient(circle,#000 0,transparent 68%);animation:gira 26s linear infinite}
-.halo{position:absolute;left:50%;top:7.600%;width:30%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,#fff6cf 0,#f6c45388 28%,transparent 68%);animation:pulso 2.8s ease-in-out infinite}
+#arbol{position:relative;width:min(100%,calc(min(74vh,680px)*.766));aspect-ratio:766/1000;margin:0 auto}
+#arbol img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 18px 30px #0008)}
+#luces-arbol{position:absolute;inset:0}
+.rayos{position:absolute;left:50.2%;top:6.300%;width:58%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:repeating-conic-gradient(from 0deg,#f6c45355 0 5deg,transparent 5deg 22.500deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 68%);mask:radial-gradient(circle,#000 0,transparent 68%);animation:gira 26s linear infinite}
+.halo{position:absolute;left:50.2%;top:6.300%;width:36%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,#fff6cf 0,#f6c45388 28%,transparent 68%);animation:pulso 2.8s ease-in-out infinite}
 @keyframes gira{to{rotate:360deg}}
 @keyframes pulso{0%,100%{opacity:.65;scale:.92}50%{opacity:1;scale:1.1}}
 .estrella{transform-origin:200px 36px;animation:estr 2.8s ease-in-out infinite}
@@ -83,11 +91,17 @@ h1{font-size:clamp(50px,9vw,112px);font-weight:800;letter-spacing:-.015em;backgr
 @keyframes mece{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
 
 /* Cerros */
-.cerros{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(110px,15vw,210px);z-index:1;display:block}
+.escena{position:absolute;left:0;right:0;bottom:-1px;height:clamp(210px,43vw,640px);z-index:-1;background:linear-gradient(180deg,transparent 80%,#f7fbff 99%),url(img/escena.webp) center bottom/cover no-repeat;-webkit-mask:linear-gradient(180deg,transparent 0,#000 42%);mask:linear-gradient(180deg,transparent 0,#000 42%)}
 
 /* ---------- Pasos (sobre la nieve) ---------- */
-.pasos-b{position:relative;z-index:2;background:var(--nieve);color:var(--tinta);padding:6px 0 clamp(34px,5vw,60px)}
-.pasos{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:center;margin:0;padding:0;list-style:none}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--nieve)}
+.pasos-b{position:relative;z-index:2;background:var(--nieve);color:var(--tinta);margin-top:-2px;padding:0 0 clamp(34px,5vw,60px)}
+.pasos-g{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:end;gap:clamp(8px,2.500vw,32px)}
+.pers{display:block;width:auto;height:clamp(110px,16vw,200px);transform-origin:50% 100%;animation:bambo 4.200s ease-in-out infinite;filter:drop-shadow(0 8px 10px #1d3b5a40)}
+.pers.b{animation-delay:-2.100s}
+.pasos-g .pers{margin-top:clamp(-90px,-7vw,-40px)}
+@keyframes bambo{0%,100%{rotate:-2.500deg}50%{rotate:2.500deg}}
+.pasos{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:center;margin:0;padding:0 0 clamp(8px,2vw,28px);list-style:none}
 .pasos li{display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:9px 20px 9px 9px;font-weight:800;box-shadow:0 6px 18px #1d3b5a1f,inset 0 0 0 1px #dfe8f1}
 .pasos li span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(160deg,#ef4b5b,var(--rojo2));color:#fff;font:800 18px/1 Fraunces,serif;font-style:italic;flex:none;box-shadow:0 3px 8px #a81c2b66}
 .pasos .fl{background:none;box-shadow:none;padding:0;color:var(--rojo);font-size:22px}
@@ -144,6 +158,8 @@ footer{position:relative;z-index:2;background:linear-gradient(180deg,#c22133,#8f
 footer .gotea{top:-1px}
 footer h2{font:700 clamp(44px,8vw,84px)/1 "Mountains of Christmas",Fraunces,serif;font-style:normal;color:#fff;text-shadow:0 4px 0 #6f0f1b,0 10px 26px #0006}
 footer p{margin:12px 0 0;color:#ffe3e6;font-weight:700}
+.pie{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(14px,4vw,56px)}
+.pie .pers{height:clamp(120px,18vw,220px);filter:drop-shadow(0 10px 14px #0006)}
 
 /* ---------- Música ---------- */
 #musica{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:60;height:54px;min-width:54px;padding:0 16px;border-radius:999px;border:0;background:linear-gradient(160deg,#ffe08a,#e0a526);color:#4a3200;font-weight:800;display:flex;align-items:center;gap:8px;cursor:pointer;box-shadow:0 10px 26px #0008,inset 0 1px 0 #fff8}
@@ -190,7 +206,14 @@ dialog::backdrop{background:#030d08d9;backdrop-filter:blur(3px)}
 @media(max-width:800px){
  .hero-g{grid-template-columns:minmax(0,1fr)}
  .pic{order:-1}
- #arbol{width:min(78%,calc(40vh*.888))}
+ #arbol{width:min(80%,calc(46vh*.766))}
+ .pasos-g{grid-template-columns:1fr 1fr}
+ .pasos-g .pasos{grid-column:1/-1;grid-row:2;flex-direction:column}
+ .pasos-g .pers{height:104px;margin-top:-56px}
+ .pasos-g .pers.b{justify-self:end}
+ .pie>div{flex-basis:100%;order:-1}
+ footer{padding-bottom:92px}
+ .trineo{top:9%}
  .luna{top:11%;left:auto;right:max(5vw,16px)}
  .pasos .fl{display:none}
  .cd>div{width:68px}
@@ -213,6 +236,7 @@ dialog::backdrop{background:#030d08d9;backdrop-filter:blur(3px)}
  <div class="cielo" id="cielo" aria-hidden="true">
   <div class="luna"></div>
   <div class="fugaz"></div><div class="fugaz b"></div>
+  <img class="trineo" src="img/trineo.webp" width="760" height="162" alt="">
  </div>
  <div class="wrap hero-g">
   <div>
@@ -229,67 +253,17 @@ dialog::backdrop{background:#030d08d9;backdrop-filter:blur(3px)}
    <div id="arbol">
     <div class="rayos" aria-hidden="true"></div>
     <div class="halo" aria-hidden="true"></div>
-    <svg viewBox="0 0 400 450" role="img" aria-label="Árbol de Navidad con luces y regalos">
-     <defs>
-      <linearGradient id="suelo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#c7d9ea"/></linearGradient>
-      <linearGradient id="t3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f9a62"/><stop offset="1" stop-color="#1c6f44"/></linearGradient>
-      <linearGradient id="t2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3aad70"/><stop offset="1" stop-color="#22804f"/></linearGradient>
-      <linearGradient id="t1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4cc285"/><stop offset="1" stop-color="#2a9159"/></linearGradient>
-     </defs>
-     <ellipse cx="200" cy="420" rx="198" ry="28" fill="url(#suelo)"/>
-     <ellipse cx="206" cy="404" rx="150" ry="13" fill="#8faac4" opacity=".5"/>
-     <rect x="182" y="352" width="36" height="52" rx="4" fill="#7a4a2b"/><rect x="200" y="352" width="18" height="52" fill="#57331c"/>
-     <path d="M200 190C172 262 104 318 48 362q26 14 52 0q25 16 50 2q25 16 50 2q25 14 50-2q25 14 50-2q26 12 52 0C296 318 228 262 200 190Z" fill="url(#t3)"/>
-     <path d="M200 190C228 262 296 318 352 362q-26 12-52 0q-25 14-50 2q-25 16-50 2Z" fill="#0f4f30" opacity=".5"/>
-     <path d="M200 112C178 170 124 222 82 262q20 13 40 0q19 15 39 2q20 14 39 0q20 14 39 0q19 13 39-2q20 13 40 0C276 222 222 170 200 112Z" fill="url(#t2)"/>
-     <path d="M200 112C222 170 276 222 318 262q-20 13-40 0q-19 13-39 2q-20 14-39 0Z" fill="#0f5a35" opacity=".5"/>
-     <path d="M200 46C184 92 142 134 112 166q15 11 30 0q14 13 29 1q15 12 29 0q15 12 29 0q14 12 29-1q15 11 30 0C258 134 216 92 200 46Z" fill="url(#t1)"/>
-     <path d="M200 46C216 92 258 134 288 166q-15 11-30 0q-14 12-29 1q-15 12-29 0Z" fill="#136a3f" opacity=".5"/>
-     <g fill="#fff" opacity=".93">
-      <path d="M186 84q14-12 28 0q-6 7-14 3q-8 4-14-3Z"/>
-      <path d="M150 188q16-10 30 2q-8 7-16 3q-8 3-14-5Z"/><path d="M226 196q14-10 28-1q-7 8-15 4q-7 3-13-3Z"/>
-      <path d="M104 290q18-10 34 2q-9 8-18 3q-9 3-16-5Z"/><path d="M262 300q16-10 32 0q-8 8-17 4q-8 3-15-4Z"/><path d="M182 276q16-9 30 1q-8 7-15 3q-8 3-15-4Z"/>
-     </g>
-     <g id="hilos" fill="none" stroke="#f6c453" stroke-width="2.600" stroke-linecap="round" opacity=".9"></g>
-     <g>
-      <g class="mece"><rect x="165" y="112" width="6" height="5" rx="1" fill="#d9b24a"/><circle cx="168" cy="127" r="10.500" fill="#e0303f"/><circle cx="164.500" cy="123.500" r="3" fill="#fff" opacity=".75"/></g>
-      <g class="mece"><rect x="237" y="196" width="6" height="5" rx="1" fill="#d9b24a"/><circle cx="240" cy="212" r="11" fill="#f6c453"/><circle cx="236.500" cy="208.500" r="3" fill="#fff" opacity=".8"/></g>
-      <g class="mece"><rect x="127" y="286" width="6" height="5" rx="1" fill="#d9b24a"/><circle cx="130" cy="303" r="12" fill="#4b7bd6"/><circle cx="126" cy="299" r="3.500" fill="#fff" opacity=".75"/></g>
-      <g class="mece"><rect x="271" y="298" width="6" height="5" rx="1" fill="#d9b24a"/><circle cx="274" cy="315" r="12" fill="#e0303f"/><circle cx="270" cy="311" r="3.500" fill="#fff" opacity=".75"/></g>
-      <g class="mece"><rect x="187" y="216" width="6" height="5" rx="1" fill="#d9b24a"/><circle cx="190" cy="231" r="10" fill="#c2549b"/><circle cx="186.500" cy="227.500" r="3" fill="#fff" opacity=".75"/></g>
-      <g class="mece"><rect x="213" y="306" width="6" height="5" rx="1" fill="#d9b24a"/><circle cx="216" cy="322" r="11" fill="#f6c453"/><circle cx="212.500" cy="318.500" r="3" fill="#fff" opacity=".8"/></g>
-      <g class="mece"><rect x="219" y="118" width="5" height="4" rx="1" fill="#d9b24a"/><circle cx="221.500" cy="131" r="8.500" fill="#4b7bd6"/><circle cx="219" cy="128.500" r="2.500" fill="#fff" opacity=".75"/></g>
-      <g class="mece"><rect x="149" y="212" width="5" height="4" rx="1" fill="#d9b24a"/><circle cx="151.500" cy="225" r="9" fill="#ef7a2e"/><circle cx="149" cy="222.500" r="2.500" fill="#fff" opacity=".75"/></g>
-     </g>
-     <g class="estrella">
-      <polygon points="200,6 208.200,27 230.400,28.200 213,42.200 218.800,64 200,51.600 181.200,64 187,42.200 169.600,28.200 191.800,27" fill="#ffd95e"/>
-      <polygon points="200,6 208.200,27 230.400,28.200 213,42.200 218.800,64 200,51.600" fill="#e8a92c"/>
-      <polygon points="200,20 204,31 215,32 206.500,39 209,50 200,44 191,50 193.500,39 185,32 196,31" fill="#fff7cf" opacity=".85"/>
-     </g>
-     <g>
-      <rect x="58" y="368" width="88" height="58" rx="5" fill="#e0303f"/><rect x="102" y="368" width="44" height="58" fill="#b81f2d"/>
-      <rect x="52" y="357" width="100" height="17" rx="4" fill="#f04b59"/><rect x="95" y="357" width="14" height="69" fill="#f6c453"/>
-      <path d="M102 357C86 334 70 345 89 357M102 357c16-23 32-12 13 0" stroke="#f6c453" stroke-width="6" fill="none" stroke-linecap="round"/>
-      <rect x="252" y="378" width="80" height="48" rx="5" fill="#f6c453"/><rect x="292" y="378" width="40" height="48" fill="#d9a93a"/>
-      <rect x="247" y="369" width="90" height="15" rx="4" fill="#ffdd80"/><rect x="286" y="369" width="12" height="57" fill="#1c6f44"/>
-      <path d="M292 369c-12-18-26-9-10 0M292 369c12-18 26-9 10 0" stroke="#1c6f44" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <rect x="160" y="392" width="58" height="40" rx="4" fill="#fbfaf6"/><rect x="189" y="392" width="29" height="40" fill="#dbe4ea"/><rect x="184" y="392" width="10" height="40" fill="#4b7bd6"/>
-      <rect x="156" y="386" width="66" height="11" rx="3" fill="#fff"/><rect x="184" y="386" width="10" height="11" fill="#3b68bd"/>
-     </g>
-    </svg>
+    <img src="img/arbol.webp" width="766" height="1000" alt="Árbol de Navidad con adornos y regalos" fetchpriority="high">
     <div id="luces-arbol" aria-hidden="true"></div>
    </div>
   </div>
  </div>
- <svg class="cerros" viewBox="0 0 1440 210" preserveAspectRatio="none" aria-hidden="true">
-  <path d="M0 96C180 40 340 50 520 92s360 60 560 18 260-40 360-18V210H0Z" fill="#a9c3e0" opacity=".55"/>
-  <path d="M0 136C200 84 420 96 640 132s420 40 800-20V210H0Z" fill="#dbe8f5"/>
-  <path d="M0 170C240 122 470 140 720 164s470 18 720-22V210H0Z" fill="#f7fbff"/>
- </svg>
+ <div class="escena" aria-hidden="true"></div>
 </header>
 
 <section class="pasos-b">
- <div class="wrap">
+ <div class="wrap pasos-g">
+  <img class="pers" src="img/muneco.webp" width="334" height="520" alt="" aria-hidden="true">
   <ol class="pasos" aria-label="Cómo funciona">
    <li><span>1</span>Toca tu nombre</li>
    <li class="fl" aria-hidden="true">→</li>
@@ -297,6 +271,7 @@ dialog::backdrop{background:#030d08d9;backdrop-filter:blur(3px)}
    <li class="fl" aria-hidden="true">→</li>
    <li><span>3</span>Guarda y listo</li>
   </ol>
+  <img class="pers b" src="img/reno.webp" width="391" height="520" alt="" aria-hidden="true">
  </div>
 </section>
 
@@ -318,8 +293,11 @@ dialog::backdrop{background:#030d08d9;backdrop-filter:blur(3px)}
 
 <footer>
  <svg class="gotea" viewBox="0 0 1440 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V8c-48 0-48 20-96 20s-48-16-96-16-48 22-96 22-48-20-96-20-48 12-96 12-48-14-96-14-48 20-96 20-48-18-96-18-48 14-96 14-48-16-96-16-48 20-96 20-48-18-96-18-48 12-96 12-48-10-96-10-48 16-96 16Z" fill="#0a2a1c"/></svg>
- <h2>¡Feliz Navidad!</h2>
- <p>Hecho con cariño para la familia · Diciembre 2026</p>
+ <div class="pie">
+  <img class="pers" src="img/santa.webp" width="415" height="520" alt="" aria-hidden="true" loading="lazy">
+  <div><h2>¡Feliz Navidad!</h2><p>Hecho con cariño para la familia · Diciembre 2026</p></div>
+  <img class="pers b" src="img/galleta.webp" width="520" height="503" alt="" aria-hidden="true" loading="lazy">
+ </div>
 </footer>
 
 <button id="musica" type="button" aria-pressed="false" aria-label="Música navideña">
@@ -383,7 +361,10 @@ function cuenta(){
 cuenta();setInterval(cuenta,1000);
 
 /* ---------- Cielo ---------- */
-$("#cielo").insertAdjacentHTML("afterbegin",Array.from({length:innerWidth<700?46:90},()=>`<b style="left:${(Math.random()*100).toFixed(1)}%;top:${(Math.random()*72).toFixed(1)}%;--s:${(Math.random()*2.2+1).toFixed(1)}px;--d:${(Math.random()*3+2).toFixed(1)}s;--r:-${(Math.random()*5).toFixed(1)}s"></b>`).join(""));
+{const ch=innerWidth<700,K=["#fff","#fff","#ffe9a8","#cfe3ff"],rnd=(a,b)=>(Math.random()*(b-a)+a).toFixed(1);let h="";
+ for(let i=0;i<(ch?55:110);i++)h+=`<b style="left:${rnd(0,100)}%;top:${rnd(0,66)}%;--s:${rnd(1,3.6)}px;--k:${K[i%4]};--d:${rnd(2,5)}s;--r:-${rnd(0,5)}s"></b>`;
+ for(let i=0;i<(ch?16:30);i++)h+=`<span class="dest" style="left:${rnd(1,99)}%;top:${rnd(7,58)}%;--s:${i%7===0?rnd(26,38):i%3===0?rnd(16,24):rnd(8,14)}px;--k:${K[(i+1)%4]};--d:${rnd(2.2,5.5)}s;--r:-${rnd(0,5)}s"></span>`;
+ $("#cielo").insertAdjacentHTML("afterbegin",h)}
 
 /* ---------- Luces de Navidad ---------- */
 let focos=[],lucesA=[];
@@ -397,12 +378,13 @@ function guirnalda(){
  focos=[...g.querySelectorAll(".foco")];
 }
 {
- const hilos=[[118,160,200,198,282,152,6],[90,252,200,298,312,240,8],[58,350,200,400,344,340,10]],sueltas=[[200,96],[176,140],[226,146],[150,214],[250,222],[200,246],[120,318],[168,332],[236,336],[290,318],[200,300]];
- let h="",k=0;const pts=[];
- $("#hilos").innerHTML=hilos.map(([a,b,c,d,e,f])=>`<path d="M${a} ${b}Q${c} ${d} ${e} ${f}"/>`).join("");
- for(const [a,b,c,d,e,f,n] of hilos)for(let j=0;j<n;j++){const t=(j+.5)/n,u=1-t;pts.push([u*u*a+2*u*t*c+t*t*e,u*u*b+2*u*t*d+t*t*f+3,11])}
- for(const [x,y] of sueltas)pts.push([x,y,8]);
- for(const [x,y,s] of pts){h+=`<span class="luz" style="left:${(x/4).toFixed(2)}%;top:${(y/4.5).toFixed(2)}%;--c:${LC[k%LC.length]};--s:${s}px"><i></i></span>`;k++}
+ const ax=x=>((x-59)/7.75).toFixed(2),ay=y=>((y-58)/10.12).toFixed(2),pts=[];
+ [[262,3],[345,4],[430,5],[515,6],[600,7],[685,8],[765,9]].forEach(([y,n],r)=>{const hw=290*(y-170)/630*.86,t=r%2?1:-1;
+  for(let j=0;j<n;j++){const u=j/(n-1)*2-1;pts.push([448+u*hw,y+(1-u*u)*16+t*u*20,11])}});
+ for(const [x,y] of [[448,215],[420,300],[482,392],[398,478],[502,560],[378,650],[524,738],[300,640],[602,700],[448,692]])pts.push([x,y,7]);
+ let h="",k=0;
+ for(const [x,y,s] of pts){h+=`<span class="luz" style="left:${ax(x)}%;top:${ay(y)}%;--c:${LC[k%LC.length]};--s:${s}px"><i></i></span>`;k++}
+ for(const [x,y] of [[448,112],[400,304],[500,352],[298,414],[466,504],[416,560],[502,632],[312,696],[640,588],[588,814],[200,836],[680,686]])h+=`<span class="dest" style="left:${ax(x)}%;top:${ay(y)}%;--s:${(Math.random()*10+12).toFixed(0)}px;--d:${(Math.random()*2.5+1.8).toFixed(1)}s;--r:-${(Math.random()*4).toFixed(1)}s"></span>`;
  $("#luces-arbol").innerHTML=h;lucesA=[...document.querySelectorAll("#luces-arbol .luz")];
 }
 guirnalda();
@@ -531,7 +513,7 @@ let W=0,Hh=0,fl=[],bits=[],running=false,viento=0;
 const copo=document.createElement("canvas");copo.width=copo.height=32;
 {const c=copo.getContext("2d"),g=c.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,"#fff");g.addColorStop(.45,"#ffffffcc");g.addColorStop(1,"#ffffff00");c.fillStyle=g;c.fillRect(0,0,32,32)}
 function size(){W=cv.width=fv.width=innerWidth;Hh=cv.height=fv.height=innerHeight;
- const n=Math.round(Math.min(170,W*Hh/7000));fl=Array.from({length:n},()=>{const z=Math.random();return{x:Math.random()*W,y:Math.random()*Hh,z,r:1.5+z*z*7,s:.35+z*1.3,w:Math.random()*6.28,o:.35+z*.55}})}
+ const n=Math.round(Math.min(60,W*Hh/18000));fl=Array.from({length:n},()=>{const z=Math.random();return{x:Math.random()*W,y:Math.random()*Hh,z,r:1.2+z*z*3.6,s:.3+z*.9,w:Math.random()*6.28,o:.3+z*.45}})}
 function nieve(){cx.clearRect(0,0,W,Hh);viento+=.003;const wv=Math.sin(viento)*.6;
  for(const f of fl){if(!quiet){f.y+=f.s;f.w+=.014;f.x+=Math.sin(f.w)*.45*(.5+f.z)+wv*(.4+f.z);if(f.y>Hh+8){f.y=-8;f.x=Math.random()*W}if(f.x>W+8)f.x=-8;else if(f.x<-8)f.x=W+8}
   cx.globalAlpha=f.o;cx.drawImage(copo,f.x-f.r,f.y-f.r,f.r*2,f.r*2)}cx.globalAlpha=1}
@@ -555,11 +537,16 @@ let ac=null,master=null,loopT=null,sonando=false;
 function ctx(){if(!ac){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ac=new AC();master=ac.createGain();master.gain.value=.16;master.connect(ac.destination)}if(ac.state==="suspended")ac.resume();return ac}
 function campana(f,t,d,v=1){const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+d);g.connect(master);
  for(const [m,a] of [[1,1],[2,.32],[3.01,.1],[4.2,.05]]){const o=ac.createOscillator(),og=ac.createGain();o.type="sine";o.frequency.value=f*m;og.gain.value=a;o.connect(og);og.connect(g);o.start(t);o.stop(t+d+.05)}}
-function tocar(){if(!sonando||!ctx())return;const b=.3;let t=ac.currentTime+.08;for(const [f,d] of MEL){campana(f,t,Math.max(.7,d*b+.5));campana(f/2,t,Math.max(.6,d*b+.3),.25);t+=d*b}loopT=setTimeout(tocar,(t-ac.currentTime+1.1)*1000)}
+let ruido=null;
+function cascabel(t,v){if(!ruido){ruido=ac.createBuffer(1,Math.floor(ac.sampleRate*.2),ac.sampleRate);const d=ruido.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+ const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=ruido;f.type="bandpass";f.frequency.value=7400;f.Q.value=2.2;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.14);s.connect(f);f.connect(g);g.connect(master);s.start(t);s.stop(t+.16)}
+function tocar(){if(!sonando||!ctx())return;const b=.3,t0=ac.currentTime+.08;let t=t0;for(const [f,d] of MEL){campana(f,t,Math.max(.7,d*b+.5));campana(f/2,t,Math.max(.6,d*b+.3),.25);t+=d*b}
+ for(let q=t0;q<t-.01;q+=b){cascabel(q,.55);cascabel(q+b/2,.2)}
+ loopT=setTimeout(tocar,(t-ac.currentTime+1.1)*1000)}
 function campanitas(){if(!ctx())return;const t=ac.currentTime+.02;[1046.5,1318.5,1568,2093].forEach((f,i)=>campana(f,t+i*.11,1.1,.8))}
 $("#musica").addEventListener("click",()=>{sonando=!sonando;$("#musica").setAttribute("aria-pressed",sonando);
  if(sonando){if(!ctx()){sonando=false;return}master.gain.cancelScheduledValues(ac.currentTime);master.gain.setValueAtTime(.16,ac.currentTime);tocar()}
- else{clearTimeout(loopT);if(ac){master.gain.setTargetAtTime(0,ac.currentTime,.08);const old=ac;ac=null;master=null;setTimeout(()=>old.close(),600)}}});
+ else{clearTimeout(loopT);if(ac){master.gain.setTargetAtTime(0,ac.currentTime,.08);const old=ac;ac=null;master=null;ruido=null;setTimeout(()=>old.close(),600)}}});
 }
 </script>
 </body>
