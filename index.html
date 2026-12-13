@@ -303,6 +303,8 @@ dialog::backdrop{background:#030d08d9;backdrop-filter:blur(3px)}
 .vmed svg{width:20px;height:25px}
 .vmed .m{fill:#ffffff40}.vmed .p,.vmed .d{fill:#ffffff59}.vmed .on .m{fill:#fff}.vmed .on .p,.vmed .on .d{fill:#ffe9a8}
 .av .pd{top:-6px;right:-12px;font:800 12px/1 Nunito,system-ui,sans-serif;font-style:normal;text-shadow:none;letter-spacing:0;z-index:2;box-shadow:0 0 0 2px #fffdf8,0 4px 10px -2px #a81c2b99}
+.pd.ok,.bola .pd.ok{background:linear-gradient(180deg,#34b36b,#1f8a4c);animation:none}
+.av .pd.ok{box-shadow:0 0 0 2px #fffdf8,0 4px 10px -2px #1f8a4c99}
 .pd,.bola .pd{position:absolute;top:-11px;right:-9px;display:flex;align-items:center;gap:3px;height:21px;padding:0 7px 0 5px;border-radius:999px;background:linear-gradient(180deg,#f04b5b,#c41f2e);color:#fff;font:800 12px/1 Nunito,system-ui,sans-serif;font-style:normal;box-shadow:0 0 0 2px #0b1d42,0 4px 10px #000a;transform-origin:30% 100%;animation:sobre 2.600s ease-in-out infinite}
 .pd svg{width:14px;height:14px;flex:none}
 @keyframes sobre{0%,72%,100%{transform:rotate(0)}78%{transform:rotate(-12deg) scale(1.08)}84%{transform:rotate(10deg) scale(1.08)}90%{transform:rotate(-6deg)}}
@@ -555,6 +557,11 @@ const colorOf=id=>C[P.findIndex(p=>p[0]===id)%C.length];
 const MEDIA='<path class="m" d="M6 6H15V17C15 21 12 23 8.500 23H6C3.200 23 1.500 21.300 1.500 19 1.500 16.800 3.200 15.500 5 15 5.700 14.800 6 14.300 6 13.500Z"/><path class="d" d="M1.500 19C1.500 17.700 2.100 16.700 3 16 4.300 17 4.800 18.600 4.300 20.400 4 21.400 3.300 22.100 2.600 22.300 1.900 21.400 1.500 20.300 1.500 19Z"/><rect class="p" x="4.500" y="1.500" width="12" height="5.500" rx="2.200"/>';
 const FLECHA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const SOBRE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"><rect x="3" y="5.500" width="18" height="13" rx="2.200" fill="#fff" stroke="none"/><path d="M3.800 7 12 13l8.200-6" stroke="#c41f2e"/></svg>';
+const SOBREOK='<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.500" width="18" height="13" rx="2.200" fill="#fff"/><path d="M3.800 7 12 13l8.200-6" stroke="#1f8a4c" stroke-width="2"/><circle cx="18.500" cy="16.500" r="4.500" fill="#ffd75e" stroke="#1f8a4c" stroke-width="1.400"/><path d="m16.600 16.600 1.300 1.300 2.400-2.600" stroke="#1f6b3d" stroke-width="1.800"/></svg>';
+/* Rojo: preguntas sin responder (se mueve). Verde: tuvo preguntas y ya respondió todas. */
+function sobre(id){const t=preguntas(id).length,p=pend(id);if(!t)return"";
+ return p?`<span class="pd" title="${p} ${p===1?"pregunta":"preguntas"} sin responder">${SOBRE}${p}</span>`
+  :`<span class="pd ok" title="${t===1?"Respondió su pregunta":`Respondió sus ${t} preguntas`}">${SOBREOK}${t}</span>`}
 const OJO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
 const BURBUJA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.600 7.100L4 20.500l1.400-4.600A8 8 0 1 1 21 12Z"/><path d="M9.500 10a2.500 2.500 0 1 1 3.400 2.300c-.6.200-.9.700-.9 1.200"/><circle cx="12" cy="16.500" r=".6" fill="currentColor"/></svg>';
 const ANTIFAZ='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 8.500C3 7 4.200 6 5.700 6.300c2.200.4 4 1.300 6.300 1.300s4.100-.9 6.300-1.300C19.800 6 21 7 21 8.500v1.700c0 3.400-2.400 5.800-5.200 5.800-1.700 0-2.700-1-3.800-2.300-1.100 1.300-2.100 2.300-3.800 2.300C5.400 16 3 13.600 3 10.200Zm4.200 2.600c1 0 2-.4 2.600-1-.6-.7-1.600-1.100-2.600-1.100s-1.900.4-2.300 1.100c.4.600 1.300 1 2.300 1Zm9.600 0c1 0 1.900-.4 2.300-1-.4-.7-1.300-1.100-2.300-1.100s-2 .4-2.600 1.100c.6.600 1.600 1 2.600 1Z"/></svg>';
@@ -578,7 +585,7 @@ function card([id,n],k){
  const acc=g.length
   ?`<button class="go" type="button" data-ver="${id}">${OJO}Ver su lista</button>${preg}<button class="ter" type="button" data-id="${id}">${LAPIZ}¿Eres ${esc(n)}? Cambia tus deseos</button>`
   :`<button class="go" type="button" data-id="${id}">${CAJA}Elegir mis regalos</button>${preg}`;
- return `<article class="card${ok?" ok":""}" style="--c:${C[i%C.length]};--i:${k}"><span class="sh"></span><span class="acebo"></span><header class="cb"><span class="av">${esc(ini(n))}${pe?`<span class="pd" title="${pe} ${pe===1?"pregunta":"preguntas"} sin responder">${SOBRE}${pe}</span>`:""}</span><div class="cn"><h3>${esc(n)}${id===yo?'<span class="tu">Tú</span>':""}</h3><span class="st">${st}</span></div>${av}</header><div class="cc">${list}${qb}<div class="acc">${acc}</div></div></article>`;
+ return `<article class="card${ok?" ok":""}" style="--c:${C[i%C.length]};--i:${k}"><span class="sh"></span><span class="acebo"></span><header class="cb"><span class="av">${esc(ini(n))}${sobre(id)}</span><div class="cn"><h3>${esc(n)}${id===yo?'<span class="tu">Tú</span>':""}</h3><span class="st">${st}</span></div>${av}</header><div class="cc">${list}${qb}<div class="acc">${acc}</div></div></article>`;
 }
 /* «Tía Gloria» → «Tía» pequeño + «G» grande + «loria» pequeño */
 function chip(n){const w=n.split(" "),u=w.pop();return (w.length?`<i>${esc(w.join(" "))}</i>`:"")+`<b>${esc(u[0])}</b>${esc(u.slice(1))}`}
@@ -592,7 +599,7 @@ function render(){
  tab.innerHTML=lista.map(card).join("")||`<p class="empty" style="grid-column:1/-1;justify-content:center;background:#fffdf8;padding:22px">${filtro==="listos"?"Todavía nadie completó su lista.":"¡Todos ya eligieron sus regalos!"}</p>`;
  let done=0;
  let medio=0;
- $("#bolas").innerHTML=P.map(([id,n],i)=>{const k=gifts(id).length,ok=k>=3;if(ok)done++;else if(k)medio++;return `<button type="button" class="bola${ok?" on":k?" medio":""}" data-ver="${id}" style="--c:${C[i%C.length]};--i:${i};--p:${(Math.min(k,3)/3).toFixed(3)}" aria-label="${esc(n)}${ok?": ya eligió":k?`: ${k} de 3 regalos`:": falta"}${pend(id)?", tiene preguntas sin responder":""}">${chip(n)}${pend(id)?`<span class="pd" title="${pend(id)} ${pend(id)===1?"pregunta":"preguntas"} sin responder">${SOBRE}${pend(id)}</span>`:""}</button>`}).join("");
+ $("#bolas").innerHTML=P.map(([id,n],i)=>{const k=gifts(id).length,ok=k>=3;if(ok)done++;else if(k)medio++;return `<button type="button" class="bola${ok?" on":k?" medio":""}" data-ver="${id}" style="--c:${C[i%C.length]};--i:${i};--p:${(Math.min(k,3)/3).toFixed(3)}" aria-label="${esc(n)}${ok?": ya eligió":k?`: ${k} de 3 regalos`:": falta"}${pend(id)?", tiene preguntas sin responder":""}">${chip(n)}${sobre(id)}</button>`}).join("");
  $("#conteo").innerHTML=mode==="loading"?"Cargando la lista…":done===P.length?"<strong>¡Todos</strong> ya eligieron sus regalos!":`<strong>${done}</strong> de ${P.length} ya eligieron sus regalos${medio?` · ${medio} a medio camino`:""}`;
 }
 document.querySelectorAll(".filtros button").forEach(b=>b.addEventListener("click",()=>{
@@ -748,7 +755,7 @@ setInterval(()=>{if(!document.hidden&&!dlg.open&&!vdlg.open)cargar()},20000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)cargar()});
 
 /* ---------- Versión: si se publicó una más nueva, la página se recarga sola ---------- */
-const V="20261213-004926";
+const V="20261213-005138";
 async function version(){
  try{
   const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;
