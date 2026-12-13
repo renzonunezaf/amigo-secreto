@@ -284,6 +284,9 @@ dialog::backdrop{background:#030d08d9;backdrop-filter:blur(3px)}
 .qr input{flex:1;min-width:0;min-height:42px;border:0;background:none;padding:0 10px;font:600 16px Nunito,system-ui,sans-serif;color:var(--tinta);outline:none}
 .qr button{flex:none;min-height:42px;padding:0 14px;border:0;border-radius:12px;font-weight:800;font-size:14.500px;color:#fff;cursor:pointer;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 94%,#fff),color-mix(in srgb,var(--c) 84%,#000))}
 .qr:focus-within{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--c) 60%,#fff),0 0 0 4px color-mix(in srgb,var(--c) 15%,transparent)}
+.qespera{justify-self:end;margin:0;padding:7px 13px;border-radius:14px 14px 5px 14px;border:1.500px dashed color-mix(in srgb,var(--c) 30%,#e2d6bd);color:var(--gris);font-size:13.500px;font-weight:700;font-style:italic}
+.qsolo{margin:2px 0 0;display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:#fffdf8;color:var(--gris);font-size:13.500px;font-weight:600;line-height:1.45}
+.qsolo svg{flex:none;width:16px;height:16px;margin-top:2px}
 .qvacio{margin:0 0 16px;display:flex;align-items:center;gap:14px;padding:14px;border-radius:16px;background:#fffdf8;color:var(--gris);font-weight:700;font-size:14.500px;line-height:1.4}
 .qvacio img{flex:none;width:58px;height:auto}
 .qfrm{display:grid;gap:10px;padding-top:14px;border-top:1.500px dashed #e2d6bd}
@@ -688,7 +691,10 @@ function pintarVista(){
  if(!(hilo.contains(document.activeElement)||[...hilo.querySelectorAll("input")].some(x=>x.value.trim()))){
   hilo.innerHTML=qs.length?qs.map(q=>`<div class="q"><div class="qq"><span class="qw">${ANTIFAZ}Tu amigo secreto · ${esc(hace(q.creada))}</span>${esc(q.texto)}</div>${q.respuesta
    ?`<div class="qa"><span class="qw">${esc(n)} · ${esc(hace(q.respondida||q.creada))}</span>${esc(q.respuesta)}</div>`
-   :`<form class="qr" data-q="${esc(q.id)}"><input maxlength="300" placeholder="¿Eres ${esc(n)}? Responde aquí" aria-label="Respuesta de ${esc(n)}"><button type="submit">Responder</button></form>`}</div>`).join("")
+   :id===yo
+    ?`<form class="qr" data-q="${esc(q.id)}"><input maxlength="300" placeholder="Escribe tu respuesta" aria-label="Respuesta de ${esc(n)}"><button type="submit">Responder</button></form>`
+    :`<p class="qespera">Esperando la respuesta de ${esc(n)}…</p>`}</div>`).join("")
+   +(pe&&id!==yo?`<p class="qsolo">${LAPIZ}<span>Solo ${esc(n)} puede responder, desde el teléfono o la computadora donde guardó su lista. ¿Eres ${esc(n)} y estás en otro? Toca el botón de abajo y guarda tu lista aquí; después podrás responder.</span></p>`:"")
    :`<p class="qvacio"><img src="img/reno2.webp" width="494" height="560" alt="">Aún no hay preguntas. Si te tocó ${esc(n)}, pregúntale lo que necesites para acertar.</p>`;
  }
  $("#qlab").textContent=`Hazle una pregunta a ${n}`;
@@ -756,7 +762,7 @@ setInterval(()=>{if(!document.hidden&&!dlg.open&&!vdlg.open)cargar()},20000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)cargar()});
 
 /* ---------- Versión: si se publicó una más nueva, la página se recarga sola ---------- */
-const V="20261213-012534";
+const V="20261213-014414";
 async function version(){
  try{
   const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;
