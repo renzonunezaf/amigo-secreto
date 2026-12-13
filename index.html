@@ -147,9 +147,11 @@ h1{font-size:clamp(50px,9vw,112px);font-weight:800;letter-spacing:-.015em;backgr
 .st{display:block;font-size:13.500px;font-weight:700;color:var(--gris);margin-top:4px}
 .ok .st{color:#1f7a47}
 .tu{font:800 11.500px/1 Nunito,system-ui,sans-serif;font-style:normal;letter-spacing:.02em;padding:4px 8px;border-radius:999px;background:color-mix(in srgb,var(--c) 15%,#fff);color:color-mix(in srgb,var(--c) 80%,#000)}
-.pts{flex:none;display:flex;gap:3px;align-self:flex-start;margin-top:4px}
-.pts i{width:17px;height:17px;background:#d3c6a8;clip-path:polygon(50% 2%,61% 36%,97% 36%,68% 57%,79% 92%,50% 71%,21% 92%,32% 57%,3% 36%,39% 36%)}
-.pts i.on{background:linear-gradient(160deg,#ffd75e,#e39a12)}
+.pts{flex:none;display:flex;gap:2px;align-self:flex-start;margin-top:0}
+.pts svg{width:21px;height:26px;overflow:visible}
+.pts .m{fill:#ddd3bf}.pts .p{fill:#f2ebdc;stroke:#d9cdb4;stroke-width:.8}.pts .d{fill:#f2ebdc}
+.pts .on .m{fill:#d62839}.pts .on .p{fill:#fff;stroke:#e7d9c2}.pts .on .d{fill:#fff}
+.pts .on{filter:drop-shadow(0 2px 2px #a81c2b59)}
 .hecho{flex:none;align-self:flex-start;margin-top:2px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#1f9d57;color:#fff;box-shadow:0 4px 10px -2px #1f9d5799}
 .hecho svg{width:16px;height:16px}
 .cc{display:flex;flex-direction:column;gap:16px;flex:1;padding:2px 20px 20px}
@@ -441,12 +443,13 @@ if(!quiet)setInterval(()=>{if(!document.hidden)luces()},270);
 function gifts(id){const d=store[id];return(d&&Array.isArray(d.regalos)?d.regalos:[]).filter(x=>x&&typeof x.t==="string"&&x.t.trim())}
 const nameOf=id=>P.find(p=>p[0]===id)[1];
 const colorOf=id=>C[P.findIndex(p=>p[0]===id)%C.length];
+const MEDIA='<path class="m" d="M6 6H15V17C15 21 12 23 8.500 23H6C3.200 23 1.500 21.300 1.500 19 1.500 16.800 3.200 15.500 5 15 5.700 14.800 6 14.300 6 13.500Z"/><path class="d" d="M1.500 19C1.500 17.700 2.100 16.700 3 16 4.300 17 4.800 18.600 4.300 20.400 4 21.400 3.300 22.100 2.600 22.300 1.900 21.400 1.500 20.300 1.500 19Z"/><rect class="p" x="4.500" y="1.500" width="12" height="5.500" rx="2.200"/>';
 const FLECHA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const CAJA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9" rx="1.500"/><rect x="3" y="7.500" width="18" height="3.500" rx="1"/><path d="M12 7.500V20M12 7.500C10.500 4 7 4.500 8.500 7.500M12 7.500c1.500-3.500 5-3 3.500 0"/></svg>';
 function card([id,n],k){
  const g=gifts(id),ok=g.length>=3,i=P.findIndex(p=>p[0]===id);
  const st=ok?"Lista completa":g.length?`${g.length} de 3 deseos`:"Aún no elige";
- const av=ok?`<span class="hecho" title="Lista completa">${CHECK}</span>`:`<span class="pts" aria-hidden="true">${[0,1,2].map(j=>`<i${j<g.length?' class="on"':""}></i>`).join("")}</span>`;
+ const av=`<span class="pts" role="img" aria-label="${g.length} de 3 regalos elegidos" title="${g.length} de 3 regalos elegidos">${[0,1,2].map(j=>`<svg viewBox="0 0 20 24"${j<g.length?' class="on"':""}>${MEDIA}</svg>`).join("")}</span>`;
  const list=g.length?`<ul>${g.map((x,j)=>`<li><b>${j+1}</b><span>${esc(x.t)}</span>${x.n?`<small>${esc(x.n)}</small>`:""}${safe(x.u)?`<a href="${esc(x.u)}" target="_blank" rel="noopener">Ver ejemplo</a>`:""}</li>`).join("")}</ul>`:`<p class="empty">${CAJA}Todavía no elige sus regalos</p>`;
  return `<article class="card${ok?" ok":""}" style="--c:${C[i%C.length]};--i:${k}"><span class="sh"></span><span class="acebo"></span><header class="cb"><span class="av">${esc(ini(n))}</span><div class="cn"><h3>${esc(n)}${id===yo?'<span class="tu">Tú</span>':""}</h3><span class="st">${st}</span></div>${av}</header><div class="cc">${list}<button class="go" type="button" data-id="${id}">${CAJA}${g.length?"Cambiar mis deseos":"Elegir mis regalos"}</button></div></article>`;
 }
@@ -490,7 +493,7 @@ function abrir(id){
  if(!Array.isArray(r))r=[];
  [0,1,2].forEach(k=>{const x=r[k]||{};$("#t"+k).value=typeof x.t==="string"?x.t:"";$("#n"+k).value=typeof x.n==="string"?x.n:"";$("#u"+k).value=typeof x.u==="string"?x.u:""});
  frm.classList.toggle("solo",mode!=="ok");$("#wa").className=mode==="ok"?"sec":"pri";
- say(mode==="ok"?"":"Llena tus tres deseos y envíalos por WhatsApp.");sync();
+ say(mode==="ok"?"":"Llena tus tres deseos y envíalos por WhatsApp.");sync();pista();
  dlg.showModal();dlg.scrollTop=0;
  if(matchMedia("(min-width:801px)").matches)$("#t0").focus();
 }
@@ -498,17 +501,19 @@ document.addEventListener("click",e=>{const b=e.target.closest(".go,.bola");if(b
 $("#cerrar").addEventListener("click",()=>dlg.close());
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 dlg.addEventListener("close",()=>cargar());
-frm.addEventListener("input",sync);
+function pista(){if(mode!=="ok")return;const k=leer().filter(x=>x.t).length;
+ say(k===0?"":k===3?"¡Completo! Ya tienes tus 3 deseos: guárdalos.":`Llevas ${k} de 3. Puedes guardar ahora y completar los 3 después.`,true)}
+frm.addEventListener("input",()=>{sync();pista()});
 $("#ideas").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  const k=[0,1,2].find(i=>!$("#t"+i).value.trim());
  if(k===undefined){say("Ya tienes tres deseos. Borra uno para cambiarlo.");return}
- $("#t"+k).value=b.textContent;say("");sync();b.animate?.([{transform:"scale(1.15)"},{transform:"scale(1)"}],{duration:260});
+ $("#t"+k).value=b.textContent;sync();pista();b.animate?.([{transform:"scale(1.15)"},{transform:"scale(1)"}],{duration:260});
 });
 $("#copiar").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(texto());say("Copiado. Pégalo donde quieras.",true)}catch(e){say("No se pudo copiar desde aquí; usa el botón de WhatsApp.")}});
 frm.addEventListener("submit",async e=>{
  e.preventDefault();
- const r=leer(),f=3-r.filter(x=>x.t).length;
- if(f>0){say(f===1?"Te falta 1 deseo para completar tu lista.":`Te faltan ${f} deseos para completar tu lista.`);$("#t"+r.findIndex(x=>!x.t)).focus();return}
+ const r=leer().filter(x=>x.t),f=3-r.length;
+ if(!r.length){say("Escribe al menos un deseo para guardar.");$("#t0").focus();return}
  if(mode!=="ok"){say("No hay conexión con la lista. Envíalos por WhatsApp.");return}
  const btn=$("#guardar");btn.disabled=true;say("Guardando…",true);
  try{
@@ -516,7 +521,9 @@ frm.addEventListener("submit",async e=>{
   if(!res.ok)throw new Error(res.status);
   store[cur]={nombre:nameOf(cur),regalos:r};yo=cur;
   try{localStorage.removeItem("as26-"+cur);localStorage.setItem("as26-yo",cur)}catch(e){}
-  const n=nameOf(cur);dlg.close();render();flash=14;fiesta();campanitas();toast(`¡Listo, ${n}! Tus deseos ya están en el árbol.`);
+  const n=nameOf(cur);dlg.close();render();campanitas();
+  if(f>0)toast(f===1?`Guardado, ${n}. Te falta 1 regalo para completar tus 3.`:`Guardado, ${n}. Te faltan ${f} regalos para completar tus 3.`);
+  else{flash=14;fiesta();toast(`¡Listo, ${n}! Tus 3 deseos ya están en el árbol.`)}
  }catch(err){say("No se pudo guardar. Revisa tu internet e inténtalo de nuevo, o envíalos por WhatsApp a quien organiza.")}
  finally{btn.disabled=false}
 });
@@ -541,7 +548,7 @@ setInterval(()=>{if(!document.hidden&&!dlg.open)cargar()},20000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)cargar()});
 
 /* ---------- Versión: si se publicó una más nueva, la página se recarga sola ---------- */
-const V="20261212-234954";
+const V="20261212-235230";
 async function version(){
  try{
   const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;
