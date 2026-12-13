@@ -15,6 +15,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#050f24">
+<script>try{if(localStorage.getItem("as26-intro"))document.documentElement.classList.add("visto")}catch(e){}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='9' width='18' height='12' rx='2' fill='%23d62839'/%3E%3Crect x='2' y='7' width='20' height='4' rx='1.5' fill='%23ef4b5b'/%3E%3Crect x='10.5' y='7' width='3' height='14' fill='%23f6c453'/%3E%3Cpath d='M12 7C10 3 6.500 4 8.500 7M12 7c2-4 5.500-3 3.500 0' stroke='%23f6c453' stroke-width='2' fill='none'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,6 +32,8 @@ button,input,a{font:inherit}
 #nieve{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 #fiesta{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:120}
 body.espera{overflow:hidden}
+.visto #intro{display:none}
+.visto body.espera{overflow:visible}
 #intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;text-align:center;overflow:hidden;cursor:pointer;background:radial-gradient(60% 45% at 50% 36%,#f6c45340,transparent 70%),radial-gradient(50% 40% at 12% 88%,#d6283938,transparent 70%),radial-gradient(45% 35% at 90% 80%,#23905a33,transparent 70%),linear-gradient(180deg,#040b1c,#0a1a3c 60%,#12305a);transition:opacity .7s ease,transform .7s ease,visibility 0s .7s}
 #intro.fuera{opacity:0;transform:scale(1.08);visibility:hidden;pointer-events:none}
 .intro-c{position:relative;z-index:1}
@@ -285,8 +288,9 @@ dialog::backdrop{background:#030d08d9;backdrop-filter:blur(3px)}
 .vmed{display:flex;gap:3px;margin-left:auto;align-self:center}
 .vmed svg{width:20px;height:25px}
 .vmed .m{fill:#ffffff40}.vmed .p,.vmed .d{fill:#ffffff59}.vmed .on .m{fill:#fff}.vmed .on .p,.vmed .on .d{fill:#ffe9a8}
-.bola .pd{position:absolute;top:-11px;right:-9px;display:flex;align-items:center;gap:3px;height:21px;padding:0 7px 0 5px;border-radius:999px;background:linear-gradient(180deg,#f04b5b,#c41f2e);color:#fff;font:800 12px/1 Nunito,system-ui,sans-serif;font-style:normal;box-shadow:0 0 0 2px #0b1d42,0 4px 10px #000a;transform-origin:30% 100%;animation:sobre 2.600s ease-in-out infinite}
-.bola .pd svg{width:14px;height:14px;flex:none}
+.av .pd{top:-6px;right:-12px;font:800 12px/1 Nunito,system-ui,sans-serif;font-style:normal;text-shadow:none;letter-spacing:0;z-index:2;box-shadow:0 0 0 2px #fffdf8,0 4px 10px -2px #a81c2b99}
+.pd,.bola .pd{position:absolute;top:-11px;right:-9px;display:flex;align-items:center;gap:3px;height:21px;padding:0 7px 0 5px;border-radius:999px;background:linear-gradient(180deg,#f04b5b,#c41f2e);color:#fff;font:800 12px/1 Nunito,system-ui,sans-serif;font-style:normal;box-shadow:0 0 0 2px #0b1d42,0 4px 10px #000a;transform-origin:30% 100%;animation:sobre 2.600s ease-in-out infinite}
+.pd svg{width:14px;height:14px;flex:none}
 @keyframes sobre{0%,72%,100%{transform:rotate(0)}78%{transform:rotate(-12deg) scale(1.08)}84%{transform:rotate(10deg) scale(1.08)}90%{transform:rotate(-6deg)}}
 
 @media(max-width:800px){
@@ -454,7 +458,7 @@ dialog::backdrop{background:#030d08d9;backdrop-filter:blur(3px)}
 {
 const SB="https://fxhgkqwtsewatixqpaap.supabase.co",KEY="sb_publishable_j1c4DqoD1LF5PwnVXM9W2A_nUacBAZU";
 const H={apikey:KEY,Authorization:"Bearer "+KEY};
-const P=[["cesar","César"],["grace","Grace"],["yoyi","Yoyi"],["tia-gloria","Tía Gloria"],["tio-cesar","Tío César"],["tia-gladys","Tía Gladys"],["tia-kathy","Tía Kathy"],["mama-delia","Mamá Delia"],["carlos","Carlos"],["karla","Karla"],["valeria","Valeria"],["lesly","Lesly"],["renzo","Renzo"],["fabiana","Fabiana"],["silvia","Silvia"],["bella","Bella"],["kathya","Kathya"],["luciana","Luciana"],["micaela","Micaela"]];
+const P=[["cesar","César"],["grace","Grace"],["yoyi","Yoyi"],["tia-gloria","Tía Gloria"],["tio-cesar","Tío César"],["tia-gladys","Tía Gladys"],["tia-kathy","Tía Kathy"],["mama-delia","Mamá Delia"],["carlos","Carlos"],["karla","Karla"],["valeria","Valeria"],["lesly","Lesly"],["renzo","Renzo"],["fabiana","Fabiana"],["silvia","Silvia"],["bella","Bella"],["kathya","Kattya"],["luciana","Luciana"],["micaela","Micaela"]];
 P.sort((a,b)=>a[1].localeCompare(b[1],"es"));
 /* Siete colores: con 2, 3 o 4 columnas nunca quedan dos iguales juntos, y los parecidos no quedan vecinos. */
 const C=["#d62839","#12898f","#e56a1f","#3f7fd9","#c98a10","#c9509a","#23905a"];
@@ -559,7 +563,7 @@ function card([id,n],k){
  const acc=g.length
   ?`<button class="go" type="button" data-ver="${id}">${OJO}Ver su lista</button>${preg}<button class="ter" type="button" data-id="${id}">${LAPIZ}¿Eres ${esc(n)}? Cambia tus deseos</button>`
   :`<button class="go" type="button" data-id="${id}">${CAJA}Elegir mis regalos</button>${preg}`;
- return `<article class="card${ok?" ok":""}" style="--c:${C[i%C.length]};--i:${k}"><span class="sh"></span><span class="acebo"></span><header class="cb"><span class="av">${esc(ini(n))}</span><div class="cn"><h3>${esc(n)}${id===yo?'<span class="tu">Tú</span>':""}</h3><span class="st">${st}</span></div>${av}</header><div class="cc">${list}${qb}<div class="acc">${acc}</div></div></article>`;
+ return `<article class="card${ok?" ok":""}" style="--c:${C[i%C.length]};--i:${k}"><span class="sh"></span><span class="acebo"></span><header class="cb"><span class="av">${esc(ini(n))}${pe?`<span class="pd" title="${pe} ${pe===1?"pregunta":"preguntas"} sin responder">${SOBRE}${pe}</span>`:""}</span><div class="cn"><h3>${esc(n)}${id===yo?'<span class="tu">Tú</span>':""}</h3><span class="st">${st}</span></div>${av}</header><div class="cc">${list}${qb}<div class="acc">${acc}</div></div></article>`;
 }
 /* «Tía Gloria» → «Tía» pequeño + «G» grande + «loria» pequeño */
 function chip(n){const w=n.split(" "),u=w.pop();return (w.length?`<i>${esc(w.join(" "))}</i>`:"")+`<b>${esc(u[0])}</b>${esc(u.slice(1))}`}
@@ -728,7 +732,7 @@ setInterval(()=>{if(!document.hidden&&!dlg.open&&!vdlg.open)cargar()},20000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)cargar()});
 
 /* ---------- Versión: si se publicó una más nueva, la página se recarga sola ---------- */
-const V="20261213-001745";
+const V="20261213-002601";
 async function version(){
  try{
   const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;
@@ -807,9 +811,14 @@ function reintenta(){const fin=()=>{removeEventListener("click",go,true);removeE
  addEventListener("click",go,true);addEventListener("keydown",go,true)}
 function entrar(){if(intro.classList.contains("fuera"))return;
  if(sinMusica())manual=true;else{manual=false;enciende().then(ok=>{if(!ok)reintenta()})}
+ try{localStorage.setItem("as26-intro","1")}catch(e){}
  intro.classList.add("fuera");document.body.classList.remove("espera");flash=12;fiesta();setTimeout(()=>intro.remove(),1000)}
 intro.addEventListener("click",entrar);
-try{$("#entrar").focus({preventScroll:true})}catch(e){}
+/* Visitas siguientes: sin bienvenida. La música intenta sonar sola; si el navegador la bloquea, arranca con el primer toque. */
+if(document.documentElement.classList.contains("visto")){
+ intro.remove();document.body.classList.remove("espera");
+ if(sinMusica())manual=true;else{manual=false;enciende().then(ok=>{if(!ok)reintenta()})}
+}else{try{$("#entrar").focus({preventScroll:true})}catch(e){}}
 }
 </script>
 </body>
