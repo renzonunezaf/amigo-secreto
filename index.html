@@ -86,6 +86,8 @@ h1{font-size:clamp(50px,9vw,112px);font-weight:800;letter-spacing:-.015em;backgr
 .bola b{font:italic 800 21px/1 Fraunces,Georgia,serif;margin-right:1px}
 .bola i{font-style:normal;opacity:.85;margin-right:4px}
 .bola:hover{transform:translateY(-2px);border-color:#ffffff99;color:#fff}
+.bola.medio{border-style:solid;border-color:color-mix(in srgb,var(--c) 75%,#fff);background:color-mix(in srgb,var(--c) 26%,#0b1d42);color:#fff}
+.bola.medio::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:3px;border-radius:3px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 70%,#fff) calc(var(--p)*100%),#ffffff2e 0)}
 .bola.on{border:1.500px solid transparent;color:#fff;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 82%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 80%,#000));box-shadow:0 0 14px 2px color-mix(in srgb,var(--c) 70%,transparent);animation:late 2.6s ease-in-out infinite;animation-delay:calc(var(--i)*-.37s)}
 @keyframes late{0%,100%{box-shadow:0 0 10px 1px color-mix(in srgb,var(--c) 55%,transparent)}50%{box-shadow:0 0 20px 5px color-mix(in srgb,var(--c) 85%,transparent)}}
 
@@ -576,8 +578,9 @@ function render(){
  if(mode!=="loading"&&primera){primera=false;tab.classList.add("ini");setTimeout(()=>tab.classList.remove("ini"),2200)}
  tab.innerHTML=lista.map(card).join("")||`<p class="empty" style="grid-column:1/-1;justify-content:center;background:#fffdf8;padding:22px">${filtro==="listos"?"Todavía nadie completó su lista.":"¡Todos ya eligieron sus regalos!"}</p>`;
  let done=0;
- $("#bolas").innerHTML=P.map(([id,n],i)=>{const ok=gifts(id).length>=3;if(ok)done++;return `<button type="button" class="bola${ok?" on":""}" data-ver="${id}" style="--c:${C[i%C.length]};--i:${i}" aria-label="${esc(n)}${ok?": ya eligió":": falta"}${pend(id)?", tiene preguntas sin responder":""}">${chip(n)}${pend(id)?`<span class="pd" title="${pend(id)} ${pend(id)===1?"pregunta":"preguntas"} sin responder">${SOBRE}${pend(id)}</span>`:""}</button>`}).join("");
- $("#conteo").innerHTML=mode==="loading"?"Cargando la lista…":done===P.length?"<strong>¡Todos</strong> ya eligieron sus regalos!":`<strong>${done}</strong> de ${P.length} ya eligieron sus regalos`;
+ let medio=0;
+ $("#bolas").innerHTML=P.map(([id,n],i)=>{const k=gifts(id).length,ok=k>=3;if(ok)done++;else if(k)medio++;return `<button type="button" class="bola${ok?" on":k?" medio":""}" data-ver="${id}" style="--c:${C[i%C.length]};--i:${i};--p:${(Math.min(k,3)/3).toFixed(3)}" aria-label="${esc(n)}${ok?": ya eligió":k?`: ${k} de 3 regalos`:": falta"}${pend(id)?", tiene preguntas sin responder":""}">${chip(n)}${pend(id)?`<span class="pd" title="${pend(id)} ${pend(id)===1?"pregunta":"preguntas"} sin responder">${SOBRE}${pend(id)}</span>`:""}</button>`}).join("");
+ $("#conteo").innerHTML=mode==="loading"?"Cargando la lista…":done===P.length?"<strong>¡Todos</strong> ya eligieron sus regalos!":`<strong>${done}</strong> de ${P.length} ya eligieron sus regalos${medio?` · ${medio} a medio camino`:""}`;
 }
 document.querySelectorAll(".filtros button").forEach(b=>b.addEventListener("click",()=>{
  filtro=b.dataset.f;document.querySelectorAll(".filtros button").forEach(x=>x.setAttribute("aria-pressed",x===b));render();
@@ -732,7 +735,7 @@ setInterval(()=>{if(!document.hidden&&!dlg.open&&!vdlg.open)cargar()},20000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)cargar()});
 
 /* ---------- Versión: si se publicó una más nueva, la página se recarga sola ---------- */
-const V="20261213-002601";
+const V="20261213-003219";
 async function version(){
  try{
   const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;
