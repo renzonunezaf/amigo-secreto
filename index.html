@@ -127,27 +127,30 @@ h1{font-size:clamp(50px,9vw,112px);font-weight:800;letter-spacing:-.015em;backgr
 .filtros button[aria-pressed=true]{background:var(--crema);color:var(--tinta)}
 #aviso{display:none;background:#f6c45324;border:1px solid #f6c45380;border-radius:14px;padding:12px 16px;margin:0 0 20px;color:#fdebb9}
 #aviso.show{display:block}
-#tablero{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,264px),1fr));gap:22px;perspective:1400px}
-.card{position:relative;isolation:isolate;background:#fffdf8;color:var(--tinta);border-radius:20px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 0 0 1px #ffffff14,0 2px 4px #0003,0 18px 36px -14px #000b;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0));transition:transform .2s ease-out,box-shadow .25s}
-.card::before{content:"";position:absolute;inset:0 0 auto;height:110px;z-index:-1;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 17%,#fffdf8),#fffdf8)}
-.card::after{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c),color-mix(in srgb,var(--c) 80%,#000))}
+#tablero{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,264px),1fr));gap:34px 22px;padding-top:14px;perspective:1400px}
+.card{position:relative;isolation:isolate;background:#fffdf8;color:var(--tinta);border-radius:20px;display:flex;flex-direction:column;box-shadow:0 0 0 1px #ffffff14,0 2px 4px #0003,0 18px 36px -14px #000b;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0));transition:transform .2s ease-out,box-shadow .25s}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:118px;z-index:-1;border-radius:20px 20px 0 0;background:radial-gradient(circle,#fff 1.700px,transparent 2.300px) 6px 10px/36px 30px,radial-gradient(circle,#fff 1.200px,transparent 1.800px) 24px 26px/36px 30px,linear-gradient(180deg,color-mix(in srgb,var(--c) 26%,#fffdf8),#fffdf8)}
+.card::after{content:"";position:absolute;left:-5px;right:-5px;top:-9px;height:27px;z-index:2;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 30' preserveAspectRatio='none'%3E%3Cpath d='M0 15C8 3 30 1 52 5 82 -1 112 3 142 4 182 0 222 3 252 5 276 1 293 5 300 15c0 8-8 10-14 4-6 8-18 10-24 0-12 6-26 4-32-2-10 10-26 12-32 2-12 6-28 4-36-2-12 12-28 12-34 2-12 6-28 4-34-2-10 10-24 12-32 2-12 6-26 4-32-2C22 27 8 27 0 15Z' fill='%23dfeaf6'/%3E%3Cpath d='M0 13C8 1 30 -1 52 3 82 -3 112 1 142 2 182 -2 222 1 252 3 276 -1 293 3 300 13c0 8-8 10-14 4-6 8-18 10-24 0-12 6-26 4-32-2-10 10-26 12-32 2-12 6-28 4-36-2-12 12-28 12-34 2-12 6-28 4-34-2-10 10-24 12-32 2-12 6-26 4-32-2C22 25 8 25 0 13Z' fill='%23fff'/%3E%3C/svg%3E") center/100% 100% no-repeat;filter:drop-shadow(0 2px 2px #0b2a4a2e)}
+.acebo{position:absolute;left:50%;top:-20px;width:54px;height:37px;margin-left:-27px;z-index:3;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 44'%3E%3Cpath d='M30 26C22 24 20 14 12 14 13 9 8 7 3 8c2 4 0 8 3 11-3 3-1 8 3 9 4 5 14 2 21-2Z' fill='%231f7a47'/%3E%3Cpath d='M34 26c8-2 10-12 18-12-1-5 4-7 9-6-2 4 0 8-3 11 3 3 1 8-3 9-4 5-14 2-21-2Z' fill='%23239455'/%3E%3Cpath d='M29 25C22 21 14 17 6 12M35 25c7-4 15-8 23-13' stroke='%23135c33' stroke-width='1.2' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='27' cy='29' r='6' fill='%23d62839'/%3E%3Ccircle cx='37' cy='29' r='6' fill='%23c41f2e'/%3E%3Ccircle cx='32' cy='22' r='6' fill='%23e23a4a'/%3E%3Ccircle cx='25' cy='27' r='1.6' fill='%23fff' opacity='.8'/%3E%3Ccircle cx='35' cy='27' r='1.6' fill='%23fff' opacity='.8'/%3E%3Ccircle cx='30' cy='20' r='1.6' fill='%23fff' opacity='.8'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 2px 2px #0005)}
 .card:hover{--ty:-5px;box-shadow:0 0 0 1px #ffffff24,0 4px 8px #0003,0 30px 50px -16px #000d}
 .ini .card{animation:entra .7s cubic-bezier(.2,.9,.3,1.25) both;animation-delay:calc(var(--i)*45ms)}
 @keyframes entra{from{opacity:0;transform:translateY(34px) scale(.94) rotate(-1.500deg)}}
 .cargando .card{opacity:.6}
-.card .sh{position:absolute;inset:0;pointer-events:none;background:radial-gradient(240px circle at var(--mx,50%) var(--my,-40%),#ffffff80,transparent 60%);opacity:0;transition:opacity .25s;z-index:3}
+.card .sh{position:absolute;inset:0;border-radius:20px;pointer-events:none;background:radial-gradient(240px circle at var(--mx,50%) var(--my,-40%),#ffffff80,transparent 60%);opacity:0;transition:opacity .25s;z-index:3}
 .card:hover .sh{opacity:1}
-.cb{display:flex;gap:14px;align-items:center;padding:22px 20px 14px}
-.av{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;font:italic 800 23px/1 Fraunces,Georgia,serif;background:linear-gradient(145deg,color-mix(in srgb,var(--c) 80%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 76%,#000));box-shadow:0 0 0 3px #fffdf8,0 0 0 4.500px color-mix(in srgb,var(--c) 32%,transparent),0 8px 14px -4px color-mix(in srgb,var(--c) 60%,transparent)}
+.cb{display:flex;gap:14px;align-items:center;padding:30px 20px 14px}
+.av{position:relative;flex:none;width:54px;height:54px;margin-top:6px;border-radius:50%;display:grid;place-items:center;color:#fff;font:italic 800 23px/1 Fraunces,Georgia,serif;text-shadow:0 1px 2px #0005;background:radial-gradient(circle at 30% 24%,#ffffffc9 0 6%,#ffffff00 21%),radial-gradient(circle at 66% 78%,#0000003d,transparent 58%),linear-gradient(145deg,color-mix(in srgb,var(--c) 84%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 78%,#000));box-shadow:0 10px 16px -6px color-mix(in srgb,var(--c) 70%,#000)}
+.av::before{content:"";position:absolute;top:-8px;left:50%;width:15px;height:10px;margin-left:-7.500px;border-radius:3px 3px 1px 1px;background:linear-gradient(90deg,#b8891f,#f8de8c 45%,#c9a13b);box-shadow:inset 0 -2px 0 #9c7419}
+.av::after{content:"";position:absolute;top:-15px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;box-shadow:inset 0 0 0 1.600px #c9a13b}
 .cn{flex:1}
 .card h3{font-size:23px;font-weight:700;color:var(--tinta);display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
 .st{display:block;font-size:13.500px;font-weight:700;color:var(--gris);margin-top:4px}
 .ok .st{color:#1f7a47}
 .tu{font:800 11.500px/1 Nunito,system-ui,sans-serif;font-style:normal;letter-spacing:.02em;padding:4px 8px;border-radius:999px;background:color-mix(in srgb,var(--c) 15%,#fff);color:color-mix(in srgb,var(--c) 80%,#000)}
-.pts{flex:none;display:flex;gap:5px;align-self:flex-start;margin-top:8px}
-.pts i{width:9px;height:9px;border-radius:50%;background:#e6dfcf}
-.pts i.on{background:var(--c)}
-.hecho{flex:none;align-self:flex-start;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#1f9d57;color:#fff;box-shadow:0 4px 10px -2px #1f9d5799}
+.pts{flex:none;display:flex;gap:3px;align-self:flex-start;margin-top:4px}
+.pts i{width:17px;height:17px;background:#d3c6a8;clip-path:polygon(50% 2%,61% 36%,97% 36%,68% 57%,79% 92%,50% 71%,21% 92%,32% 57%,3% 36%,39% 36%)}
+.pts i.on{background:linear-gradient(160deg,#ffd75e,#e39a12)}
+.hecho{flex:none;align-self:flex-start;margin-top:2px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#1f9d57;color:#fff;box-shadow:0 4px 10px -2px #1f9d5799}
 .hecho svg{width:16px;height:16px}
 .cc{display:flex;flex-direction:column;gap:16px;flex:1;padding:2px 20px 20px}
 .card ul{list-style:none;margin:0;padding:0}
@@ -160,9 +163,9 @@ h1{font-size:clamp(50px,9vw,112px);font-weight:800;letter-spacing:-.015em;backgr
 .empty{margin:0;display:flex;align-items:center;gap:10px;padding:13px 14px;border-radius:12px;background:#f6f1e4;color:var(--gris);font-size:14.500px;font-weight:600}
 .empty svg{flex:none;width:20px;height:20px;opacity:.75}
 .go{margin-top:auto;min-height:48px;padding:0 16px;border:0;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:16px;color:#fff;cursor:pointer;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 94%,#fff),color-mix(in srgb,var(--c) 84%,#000));box-shadow:inset 0 1px 0 #ffffff47,0 8px 16px -6px color-mix(in srgb,var(--c) 70%,transparent);transition:transform .18s,box-shadow .18s,filter .18s}
-.go svg{width:18px;height:18px;transition:transform .18s}
+.go svg{width:20px;height:20px;transition:transform .18s}
 .go:hover{transform:translateY(-1px);filter:brightness(1.06)}
-.go:hover svg{transform:translateX(3px)}
+.go:hover svg{transform:rotate(-10deg) scale(1.12)}
 .go:active{transform:scale(.98)}
 .ok .go{background:color-mix(in srgb,var(--c) 9%,#fff);color:color-mix(in srgb,var(--c) 80%,#000);box-shadow:inset 0 0 0 1.500px color-mix(in srgb,var(--c) 32%,#fff)}
 .ok .go:hover{background:color-mix(in srgb,var(--c) 16%,#fff);filter:none}
@@ -445,7 +448,7 @@ function card([id,n],k){
  const st=ok?"Lista completa":g.length?`${g.length} de 3 deseos`:"Aún no elige";
  const av=ok?`<span class="hecho" title="Lista completa">${CHECK}</span>`:`<span class="pts" aria-hidden="true">${[0,1,2].map(j=>`<i${j<g.length?' class="on"':""}></i>`).join("")}</span>`;
  const list=g.length?`<ul>${g.map((x,j)=>`<li><b>${j+1}</b><span>${esc(x.t)}</span>${x.n?`<small>${esc(x.n)}</small>`:""}${safe(x.u)?`<a href="${esc(x.u)}" target="_blank" rel="noopener">Ver ejemplo</a>`:""}</li>`).join("")}</ul>`:`<p class="empty">${CAJA}Todavía no elige sus regalos</p>`;
- return `<article class="card${ok?" ok":""}" style="--c:${C[i%C.length]};--i:${k}"><span class="sh"></span><header class="cb"><span class="av">${esc(ini(n))}</span><div class="cn"><h3>${esc(n)}${id===yo?'<span class="tu">Tú</span>':""}</h3><span class="st">${st}</span></div>${av}</header><div class="cc">${list}<button class="go" type="button" data-id="${id}">${g.length?"Cambiar mis deseos":"Elegir mis regalos"}${FLECHA}</button></div></article>`;
+ return `<article class="card${ok?" ok":""}" style="--c:${C[i%C.length]};--i:${k}"><span class="sh"></span><span class="acebo"></span><header class="cb"><span class="av">${esc(ini(n))}</span><div class="cn"><h3>${esc(n)}${id===yo?'<span class="tu">Tú</span>':""}</h3><span class="st">${st}</span></div>${av}</header><div class="cc">${list}<button class="go" type="button" data-id="${id}">${CAJA}${g.length?"Cambiar mis deseos":"Elegir mis regalos"}</button></div></article>`;
 }
 function render(){
  const sig=JSON.stringify([P.map(p=>gifts(p[0])),filtro,mode,yo]);
