@@ -335,7 +335,9 @@ dialog::backdrop{background:#030d08d9;backdrop-filter:blur(3px)}
 const SB="https://fxhgkqwtsewatixqpaap.supabase.co",KEY="sb_publishable_j1c4DqoD1LF5PwnVXM9W2A_nUacBAZU";
 const H={apikey:KEY,Authorization:"Bearer "+KEY};
 const P=[["cesar","César"],["grace","Grace"],["yoyi","Yoyi"],["tia-gloria","Tía Gloria"],["tio-cesar","Tío César"],["tia-gladys","Tía Gladys"],["tia-kathy","Tía Kathy"],["mama-delia","Mamá Delia"],["carlos","Carlos"],["karla","Karla"],["valeria","Valeria"],["lesly","Lesly"],["renzo","Renzo"],["fabiana","Fabiana"],["silvia","Silvia"],["bella","Bella"],["kathya","Kathya"],["luciana","Luciana"],["micaela","Micaela"]];
-const C=["#d62839","#c98a10","#23905a","#3f7fd9","#c9509a","#e56a1f"];
+P.sort((a,b)=>a[1].localeCompare(b[1],"es"));
+/* Siete colores: con 2, 3 o 4 columnas nunca quedan dos iguales juntos, y los parecidos no quedan vecinos. */
+const C=["#d62839","#12898f","#e56a1f","#3f7fd9","#c98a10","#c9509a","#23905a"];
 const LC=["#ff4d5e","#ffd24a","#4be08a","#5aa8ff","#ff7ad1"];
 const IDEAS=["Perfume","Libro","Pijama","Audífonos","Chocolates finos","Taza personalizada","Bufanda","Juego de mesa","Billetera","Vela aromática","Set de cuidado personal","Termo","Planta","Polo o blusa","Mochila","Tarjeta de regalo"];
 const PH=[["Ej. Un perfume floral","Ej. Talla M, color azul"],["Ej. Un libro de cocina","Ej. Marca o tienda favorita"],["Ej. Audífonos inalámbricos","Ej. Que sean negros"]];
@@ -422,7 +424,6 @@ function render(){
  if(sig===last)return;last=sig;
  const tab=$("#tablero");
  let lista=P.filter(([id])=>{const ok=gifts(id).length>=3;return!(filtro==="listos"&&!ok||filtro==="faltan"&&ok)});
- if(yo)lista=[...lista.filter(p=>p[0]===yo),...lista.filter(p=>p[0]!==yo)];
  tab.classList.toggle("cargando",mode==="loading");
  if(mode!=="loading"&&primera){primera=false;tab.classList.add("ini");setTimeout(()=>tab.classList.remove("ini"),2200)}
  tab.innerHTML=lista.map(card).join("")||`<p class="empty" style="grid-column:1/-1;background:var(--crema)">${filtro==="listos"?"Todavía nadie completó su lista.":"¡Todos ya eligieron sus regalos!"}</p>`;
