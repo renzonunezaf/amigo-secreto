@@ -111,7 +111,12 @@ h1{font-size:clamp(50px,9vw,112px);font-weight:800;letter-spacing:-.015em;backgr
 /* Cerros */
 /* Poste del cruce Los Zorzales y Los Mirlos, de pie en la nieve entre las casas */
 .poste{position:absolute;z-index:-1;left:clamp(14px,35vw,640px);bottom:clamp(2px,2.200vw,44px);height:clamp(150px,21vw,330px);aspect-ratio:304/640}
-@media(max-width:800px){.poste{left:auto;right:30%;bottom:2px;height:clamp(140px,40vw,190px)}}
+/* En celular el poste va en primer plano y grande: se ve la parte de arriba (farol y letreros) y el pie queda bajo la nieve. */
+@media(max-width:800px){
+ .hero{padding-bottom:clamp(270px,74vw,420px)}
+ .escena{height:clamp(300px,82vw,470px)}
+ .poste{left:auto;right:clamp(4px,3vw,40px);bottom:auto;top:calc(100% - clamp(258px,70vw,400px));height:clamp(470px,128vw,730px);-webkit-mask:linear-gradient(180deg,#000 47%,transparent 56%);mask:linear-gradient(180deg,#000 47%,transparent 56%)}
+}
 .poste img{position:relative;display:block;width:100%;height:100%;filter:drop-shadow(4px 8px 6px #0b1d4266)}
 .farol{position:absolute;left:50.500%;top:11%;width:90%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,#ffe08acc 0,#ffd26a55 30%,transparent 68%);animation:farol 3.400s ease-in-out infinite}
 @keyframes farol{0%,100%{opacity:.75;scale:.94}45%{opacity:1;scale:1.06}60%{opacity:.85}}
@@ -743,7 +748,7 @@ setInterval(()=>{if(!document.hidden&&!dlg.open&&!vdlg.open)cargar()},20000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)cargar()});
 
 /* ---------- Versión: si se publicó una más nueva, la página se recarga sola ---------- */
-const V="20261213-004602";
+const V="20261213-004806";
 async function version(){
  try{
   const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;
