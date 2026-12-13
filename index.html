@@ -61,8 +61,9 @@ body.espera{overflow:hidden}
 .dest{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);background:var(--k,#fff);clip-path:polygon(50% 0,57% 43%,100% 50%,57% 57%,50% 100%,43% 57%,0 50%,43% 43%);animation:dest var(--d) ease-in-out infinite;animation-delay:var(--r)}
 @keyframes dest{0%,100%{opacity:.1;scale:.45;rotate:0deg}50%{opacity:1;scale:1.15;rotate:18deg}}
 @keyframes tit{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.25)}}
-.luna{position:absolute;top:13%;left:47%;width:clamp(54px,8vw,96px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 36% 34%,#fffdf2,#f6e7b6 60%,#e8cf86);box-shadow:0 0 40px 12px #f6e7b640,0 0 120px 40px #f6e7b61f;opacity:.92}
-.luna::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 62% 30%,#d9c27c66 0 9%,transparent 10%),radial-gradient(circle at 34% 62%,#d9c27c55 0 12%,transparent 13%),radial-gradient(circle at 70% 68%,#d9c27c44 0 7%,transparent 8%)}
+.luna{position:absolute;top:12%;left:47%;width:clamp(62px,9vw,112px);aspect-ratio:1;border-radius:50%;background:#f3ead0;box-shadow:0 0 30px 8px #f6e7b659,0 0 90px 30px #f6e7b626,0 0 180px 70px #f6e7b612}
+.luna img{position:relative;display:block;width:100%;height:100%;border-radius:50%}
+.luna::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff8e000,#fff8e000 45%,#0b1d4259 100%);mix-blend-mode:multiply;pointer-events:none}
 .fugaz{position:absolute;top:14%;left:58%;width:130px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff);opacity:0;transform:rotate(152deg);animation:fugaz 11s ease-in 3s infinite}
 .fugaz.b{top:30%;left:30%;animation-delay:8.500s;animation-duration:17s}
 @keyframes fugaz{0%{opacity:0;translate:0 0}2%{opacity:1}9%{opacity:0;translate:-340px 180px}100%{opacity:0;translate:-340px 180px}}
@@ -341,7 +342,7 @@ dialog::backdrop{background:#030d08d9;backdrop-filter:blur(3px)}
 <header class="hero">
  <div id="guirnalda" aria-hidden="true"></div>
  <div class="cielo" id="cielo" aria-hidden="true">
-  <div class="luna"></div>
+  <div class="luna"><img src="img/luna.webp" width="360" height="360" alt=""></div>
   <div class="fugaz"></div><div class="fugaz b"></div>
   <img class="trineo" src="img/trineo.webp" width="760" height="162" alt="">
  </div>
@@ -379,7 +380,7 @@ dialog::backdrop{background:#030d08d9;backdrop-filter:blur(3px)}
    <li class="fl" aria-hidden="true">→</li>
    <li><span>3</span>Guarda y listo</li>
   </ol>
-  <img class="pers b" src="img/reno.webp" width="391" height="520" alt="" aria-hidden="true">
+  <img class="pers b" src="img/reno2.webp" width="494" height="560" alt="" aria-hidden="true">
  </div>
 </section>
 
@@ -675,7 +676,7 @@ function pintarVista(){
   hilo.innerHTML=qs.length?qs.map(q=>`<div class="q"><div class="qq"><span class="qw">${ANTIFAZ}Tu amigo secreto · ${esc(hace(q.creada))}</span>${esc(q.texto)}</div>${q.respuesta
    ?`<div class="qa"><span class="qw">${esc(n)} · ${esc(hace(q.respondida||q.creada))}</span>${esc(q.respuesta)}</div>`
    :`<form class="qr" data-q="${esc(q.id)}"><input maxlength="300" placeholder="¿Eres ${esc(n)}? Responde aquí" aria-label="Respuesta de ${esc(n)}"><button type="submit">Responder</button></form>`}</div>`).join("")
-   :`<p class="qvacio"><img src="img/reno.webp" width="391" height="520" alt="">Aún no hay preguntas. Si te tocó ${esc(n)}, pregúntale lo que necesites para acertar.</p>`;
+   :`<p class="qvacio"><img src="img/reno2.webp" width="494" height="560" alt="">Aún no hay preguntas. Si te tocó ${esc(n)}, pregúntale lo que necesites para acertar.</p>`;
  }
  $("#qlab").textContent=`Hazle una pregunta a ${n}`;
  $("#vpie").innerHTML=g.length
@@ -742,7 +743,7 @@ setInterval(()=>{if(!document.hidden&&!dlg.open&&!vdlg.open)cargar()},20000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)cargar()});
 
 /* ---------- Versión: si se publicó una más nueva, la página se recarga sola ---------- */
-const V="20261213-004431";
+const V="20261213-004602";
 async function version(){
  try{
   const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;
