@@ -762,7 +762,7 @@ setInterval(()=>{if(!document.hidden&&!dlg.open&&!vdlg.open)cargar()},20000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)cargar()});
 
 /* ---------- Versión: si se publicó una más nueva, la página se recarga sola ---------- */
-const V="20261213-090545";
+const V="20261213-091724";
 async function version(){
  try{
   const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;
@@ -856,15 +856,21 @@ in vec2 aPos;void main(){gl_Position=vec4(aPos,0.,1.);}`;
 precision highp float;
 out vec4 fragColor;
 uniform vec2 uRes,uMirar,uParpadeo,uBrazos,uAdelante,uPompon;
-uniform float uT,uAltura,uGiro,uCabeceo,uInclina,uAplasta,uBoca,uRisa,uCejas,uRegalo,uBrillo;
+uniform float uT,uAltura,uGiro,uCabeceo,uInclina,uAplasta,uBoca,uRisa,uCejas,uRegalo,uBrillo,uFiesta;
 const vec3 PELAJE=vec3(.36,.145,.055),CREMA=vec3(.9,.7,.48),ASTA=vec3(.66,.47,.27),PEZUNA=vec3(.055,.03,.02),NARIZ=vec3(1.,.035,.03),
  ROJO=vec3(.62,.018,.028),BLANCO=vec3(.9,.88,.84),ORO=vec3(1.,.6,.1),VERDE=vec3(.012,.2,.07),IRIS=vec3(.22,.085,.025),NIEVE=vec3(.86,.89,.95),ROSA=vec3(.95,.36,.4);
 const vec3 PIVOTE=vec3(0.,-1.2,0.);const float PISO=-1.3;
 const vec3 OJO=vec3(.205,.5,.45),OJO_R=vec3(.12,.15,.09);
 const vec3 NARIZ_C=vec3(0.,.3,.64),HOCICO_C=vec3(0.,.2,.4),HOCICO_R=vec3(.3,.22,.26);
 const vec3 G1=vec3(-.9,-1.17,.38),G2=vec3(.92,-1.2,.2);
+/* Foquitos en las astas (lado derecho; el izquierdo es su reflejo) y sus colores, los mismos de la guirnalda. */
+const vec3 FOCO[6]=vec3[6](vec3(.26,.94,-.1),vec3(.335,1.12,-.12),vec3(.52,1.18,-.1),vec3(.31,1.41,-.14),vec3(.46,1.44,-.12),vec3(.17,1.32,-.1));
+const vec3 TONO[5]=vec3[5](vec3(1.,.3,.37),vec3(1.,.82,.29),vec3(.29,.88,.54),vec3(.35,.66,1.),vec3(1.,.48,.82));
 mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}
 float smin(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
+/* Cada foco: su color y cuánto brilla ahora (una persecución que se acelera con la fiesta). */
+vec3 tonoFoco(int i){return TONO[i-5*(i/5)];}
+float brilloFoco(int i){return .25+.75*smoothstep(.15,.85,.5+.5*sin(uT*(2.2+5.*uFiesta)-float(i)*1.35));}
 float elip(vec3 p,vec3 r){float k0=length(p/r),k1=length(p/(r*r));return k0*(k0-1.)/k1;}
 float caps(vec3 p,vec3 a,vec3 b,float r){vec3 pa=p-a,ba=b-a;float h=clamp(dot(pa,ba)/dot(ba,ba),0.,1.);return length(pa-ba*h)-r;}
 float caja(vec3 p,vec3 b,float r){vec3 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-r;}
@@ -906,6 +912,7 @@ vec2 mapa(vec3 q){
  d=smin(d,caps(a,vec3(.31,1.26,-.13),vec3(.46,1.44,-.12),.032),.03);
  d=smin(d,caps(a,vec3(.33,1.17,-.12),vec3(.17,1.32,-.1),.03),.03);
  if(d*e<r.x)r=vec2(d*e,3.);
+ if(a.y>.85){d=1e9;for(int i=0;i<6;i++)d=min(d,length(a-FOCO[i])-.043);if(d*e<r.x)r=vec2(d*e,8.);}
  /* Pezuñas oscuras. */
  d=min(elip(p-mD,vec3(.12,.12,.12)),elip(p-mI,vec3(.12,.12,.12)));
  d=min(d,min(elip(p-vec3(.28,-1.2,.1),vec3(.17,.11,.22)),elip(p-vec3(-.28,-1.2,.1),vec3(.17,.11,.22))));
@@ -972,9 +979,11 @@ void main(){
    else if(m<5.5){alb=NARIZ;br=1.;emite=NARIZ*(.3+1.1*uBrillo);}
    else if(m<6.5){alb=bufanda(pm);tipo=2.;br=.06;}
    else if(m<7.5){alb=ORO;tipo=4.;br=1.;vec3 cb=pm-cascabel();if(cb.y<-.015&&abs(cb.x)<.012)alb=vec3(.02);}
+   else if(m<8.5){vec3 a=vec3(abs(pm.x),pm.y,pm.z);int k=0;float dm=1e9;for(int i=0;i<6;i++){float di=length(a-FOCO[i]);if(di<dm){dm=di;k=i;}}
+    k+=pm.x<0.?6:0;vec3 tc=tonoFoco(k);float bf=brilloFoco(k);alb=tc*.5;br=1.;emite=tc*tc*(.12+.85*bf);}
    else if(m<13.5){alb=regalo(m,pos,pm,br);}
    else{alb=NIEVE;tipo=5.;br=.35;alfa=smoothstep(-1.6,-1.38,pos.y)*smoothstep(1.,.84,length(pos.xz/vec2(1.3,.9)));}
-   vec3 l=normalize(vec3(-.5,.8,.6));
+   vec3 l=normalize(vec3(-.5,.8,.6));float anillo=0.;
    float sh=sombra(pos+n*.015,l),ndl=dot(n,l),dif=clamp(ndl*.8+.2,0.,1.)*mix(.4,1.,sh),occ=oclusion(pos,n);
    float ndv=clamp(dot(n,v),0.,1.),fre=pow(1.-ndv,3.),cielo=.5+.5*n.y;
    float esp=pow(clamp(dot(n,normalize(l+v)),0.,1.),tipo==4.?70.:36.)*sh*br;
@@ -984,13 +993,16 @@ void main(){
    else col+=esp*vec3(1.,.95,.9)*.9;
    if(tipo==1.)col+=alb*1.2*pow(1.-ndv,2.)*occ+vec3(.5,.22,.1)*.12*(1.-clamp(ndl,0.,1.))*occ;
    if(tipo==2.)col+=vec3(.9,.92,1.)*fre*.3*occ;
-   if(tipo==5.){float hs=hash(floor(pos*55.));emite+=vec3(1.,.96,.85)*step(.972,hs)*(.5+.5*sin(uT*4.+hs*80.))*1.8*sh*smoothstep(.5,.9,n.y);}
+   if(tipo==5.){float hs=hash(floor(pos*55.));emite+=vec3(1.,.96,.85)*step(.972,hs)*(.5+.5*sin(uT*4.+hs*80.))*1.8*sh*smoothstep(.5,.9,n.y);
+    /* Anillo mágico dorado en la nieve, a trazos que giran; late y se enciende con la fiesta. */
+    float dr=length((pos.xz-vec2(0.,.08))/vec2(.86,.62)),tr=.35+.65*smoothstep(-.3,.3,sin(atan(pos.z,pos.x)*12.-uT*1.6));
+    anillo=(exp(-(dr-1.)*(dr-1.)/.004)*tr*(.45+.55*uFiesta)*(.8+.2*sin(uT*2.6))+.35*uFiesta*exp(-dr*dr*2.5))*smoothstep(.3,.8,n.y);}
    /* El brillo rojo de la nariz se refleja en el hocico y la cara. */
    vec3 nz=alMundo(NARIZ_C);float dn=length(pos-nz);
    if(m>.5&&m<4.5)col+=alb*NARIZ*uBrillo*.9*exp(-dn*dn/.05)*max(dot(n,normalize(nz-pos)),0.);
    col+=vec3(1.,.72,.35)*pow(1.-ndv,2.2)*clamp(dot(n,normalize(vec3(.7,.4,-.6)))*.5+.5,0.,1.)*.65*occ;
    col+=vec3(.4,.6,1.)*pow(1.-ndv,2.6)*clamp(dot(n,normalize(vec3(-.8,.2,-.5)))*.5+.5,0.,1.)*.35*occ;
-   col+=emite;col=col/(1.+.25*col);col=pow(col,vec3(1./2.2));
+   col+=emite;col=mix(col,vec3(1.25,.62,.12),clamp(anillo,0.,.85));col=col/(1.+.25*col);col=pow(col,vec3(1./2.2));
    salida=vec4(col*alfa,alfa);
   }}
  /* Halo de la nariz en pantalla, tapado si algo queda delante; destella más al reír o celebrar. */
@@ -1002,7 +1014,23 @@ void main(){
  if(tGolpe<tp-.13)luz=0.;
  luz=clamp(luz,0.,1.);
  vec3 rojo=vec3(1.,.32,.25);
- salida.rgb+=rojo*luz;salida.a=clamp(salida.a+luz*(1.-salida.a),0.,1.);
+ vec3 extra=rojo*luz;
+ /* Halo de cada foquito de las astas. */
+ for(int i=0;i<12;i++){vec3 f=FOCO[i-6*(i/6)];f.x*=i<6?1.:-1.;vec3 fw=alMundo(f);float tf=dot(fw-ro,rd);
+  if(tGolpe<tf-.07)continue;vec3 df=ro+rd*tf-fw;float rf=dot(df,df);
+  extra+=tonoFoco(i)*brilloFoco(i)*(.42*exp(-rf/.0045)+.08*exp(-rf/.03));}
+ /* Polvo de estrellas: cinco estrellitas con estela que orbitan al reno y pasan por detrás de él. */
+ for(int i=0;i<5;i++)for(int j=0;j<4;j++){
+  float th=uT*(.5+.35*uFiesta)+float(i)*1.2566-float(j)*.1;
+  vec3 sp=vec3(1.22*cos(th),.12+uAltura+.42*sin(th*2.+float(i)*1.7),.72*sin(th));
+  float ts=dot(sp-ro,rd);if(tGolpe<ts)continue;
+  vec3 ds=ro+rd*ts-sp;vec2 q=vec2(dot(ds,uu),dot(ds,vv));
+  float tw=.55+.45*sin(uT*5.+float(i)*2.1),v;
+  if(j==0){q=rot(uT*.9+float(i))*q;v=1.2*exp(-dot(q,q)/.003)+.9*(exp(-abs(q.x)*20.-q.y*q.y*2500.)+exp(-abs(q.y)*20.-q.x*q.x*2500.));}
+  else v=.6*(1.-float(j)/4.)*exp(-dot(q,q)/.0016);
+  extra+=mix(vec3(1.,.8,.35),vec3(1.,.97,.88),.35)*v*tw*(.7+.7*uFiesta);}
+ float ex=clamp(max(extra.r,max(extra.g,extra.b)),0.,1.);
+ salida.rgb+=extra;salida.a=clamp(salida.a+ex*(1.-salida.a),0.,1.);salida.rgb=min(salida.rgb,vec3(salida.a));
  fragColor=salida;}`;
  function compilar(){
   if(!gl)return null;
@@ -1017,21 +1045,25 @@ void main(){
   gl.useProgram(prog);
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   const aPos=gl.getAttribLocation(prog,"aPos");gl.enableVertexAttribArray(aPos);gl.vertexAttribPointer(aPos,2,gl.FLOAT,false,0,0);
-  const U={};for(const n of ["uRes","uT","uMirar","uParpadeo","uBrazos","uAdelante","uPompon","uAltura","uGiro","uCabeceo","uInclina","uAplasta","uBoca","uRisa","uCejas","uRegalo","uBrillo"])U[n]=gl.getUniformLocation(prog,n);
+  const U={};for(const n of ["uRes","uT","uMirar","uParpadeo","uBrazos","uAdelante","uPompon","uAltura","uGiro","uCabeceo","uInclina","uAplasta","uBoca","uRisa","uCejas","uRegalo","uBrillo","uFiesta"])U[n]=gl.getUniformLocation(prog,n);
   const lim=(v,a,b)=>Math.min(b,Math.max(a,v));
-  /* Poses de cada ánimo: ángulos de los brazos (0 = colgando), cuánto van hacia adelante, boca, risa, ojos, cejas y regalo. */
-  const R={mirarX:0,mirarY:0,brazoI:.8,brazoD:.8,adelI:.15,adelD:.15,inclina:0,boca:.16,risa:0,sonrisa:0,cejas:0,regalo:0,brillo:.45};
+  /* Poses de cada ánimo: brazos (0 = colgando) y cuánto van hacia adelante, boca, risa, ojos, orejas (cejas), regalo,
+     brillo de la nariz y «fiesta» (acelera los foquitos, el polvo de estrellas y el anillo de la nieve). */
+  const R={mirarX:0,mirarY:0,brazoI:.8,brazoD:.8,adelI:.15,adelD:.15,inclina:0,boca:.16,risa:0,sonrisa:0,cejas:0,regalo:0,brillo:.45,fiesta:.3};
+  const DORMIDO={sonrisa:1,boca:.03,mirarX:0,mirarY:-.55,brillo:.1,cejas:-.75,fiesta:0,brazoI:.5,brazoD:.5,inclina:.07};
   function poseDe(a,t){const o=k=>quiet?0:Math.sin(t*k);
    switch(a){
-    case"saluda":return{...R,brazoD:2.65+.38*o(10),boca:.6,cejas:.7,mirarY:.05,sonrisa:.15,brillo:.65};
-    case"risa":return{...R,brazoI:0,brazoD:0,adelI:.6,adelD:.6,boca:.95,risa:1,sonrisa:.9,cejas:.9,mirarY:.35,inclina:.05*o(9),brillo:1};
-    case"feliz":return{...R,brazoI:2.6,brazoD:2.35+.32*o(10),boca:.9,sonrisa:.45,cejas:1,regalo:1,mirarY:.15,risa:.4,brillo:1};
-    case"guino":return{...R,boca:.35,cejas:.5,mirarY:.05,inclina:-.06,brillo:.7};
+    case"saluda":return{...R,brazoD:2.65+.38*o(10),boca:.6,cejas:.7,mirarY:.05,sonrisa:.15,brillo:.65,fiesta:.6};
+    case"risa":return{...R,brazoI:0,brazoD:0,adelI:.6,adelD:.6,boca:.95,risa:1,sonrisa:.9,cejas:.9,mirarY:.35,inclina:.05*o(9),brillo:1,fiesta:1};
+    case"feliz":return{...R,brazoI:2.6,brazoD:2.35+.32*o(10),boca:.9,sonrisa:.45,cejas:1,regalo:1,mirarY:.15,risa:.4,brillo:1,fiesta:1};
+    case"gira":return{...R,brazoI:2.3,brazoD:2.3,boca:.75,sonrisa:.55,cejas:.9,mirarY:.2,brillo:1,fiesta:1};
+    case"guino":return{...R,boca:.35,cejas:.5,mirarY:.05,inclina:-.06,brillo:.7,fiesta:.5};
     default:return R}}
   const act={...R,altura:0,aplasta:0,pi:0,pd:0};
   const pom={x:0,y:0,vx:0,vy:0};
   let animo="reposo",hasta=0,salto=-1e9,cursor=null,visible=true,calidad=1,ema=16.7,ultRaf=performance.now(),ultimo=ultRaf,revisa=ultRaf,cambio=0,cuadro=0,perdido=false;
   let proxParp=performance.now()+1800,parpDesde=-1e9,doble=false,guinoDesde=-1e9,prevAlt=0,prevGiro=0;
+  let giroDesde=-1e9,actividad=performance.now(),dormido=false,bailaba=false,zz=0;
   const inicio=performance.now();
   function medir(){const r=lz.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,innerWidth<800?1.5:1.75),k=Math.max(.5,dpr*calidad);
    const w=Math.max(1,Math.round(r.width*k)),h=Math.max(1,Math.round(r.height*k));if(lz.width!==w||lz.height!==h){lz.width=w;lz.height=h}}
@@ -1044,11 +1076,20 @@ void main(){
    if((animo==="reposo"||animo==="guino")&&!quiet){
     if(cursor&&ahora-cursor.cuando<5000){meta.mirarX=cursor.x;meta.mirarY=cursor.y}
     else{meta.mirarX=.35*Math.sin(t*.37);meta.mirarY=.12*Math.sin(t*.61)}}
+   /* Con la música sonando, baila al compás; si nadie se mueve por 45 s, se queda dormido (Zzz…). */
+   const baila=animo==="reposo"&&!quiet&&activa,ocioso=animo==="reposo"&&!baila&&!quiet&&ahora-actividad>45000;
+   const pulso=t*112/60*Math.PI;
+   if(baila){meta.inclina=.09*Math.sin(pulso);meta.brazoD=.8+1.1*Math.max(0,Math.sin(pulso));meta.brazoI=.8+1.1*Math.max(0,-Math.sin(pulso));
+    meta.cejas=.55;meta.boca=.55;meta.sonrisa=.3;meta.fiesta=.85;meta.brillo=.8;dormido=false;if(!bailaba)decir("<b>♪ ¡A bailar! ♪</b>",2600)}
+   bailaba=baila;
+   if(ocioso){Object.assign(meta,DORMIDO);if(!dormido){dormido=true;zz=ahora;decir("Zzz…",3500)}else if(ahora-zz>8000){zz=ahora;decir("Zzz…",3500)}}
    for(const k in meta){const v=k==="brazoI"||k==="brazoD"?10:k.startsWith("mirar")?7:k==="regalo"?5:6;act[k]+=(meta[k]-act[k])*(quiet?1:1-Math.exp(-dt*v))}
    /* Respira, salta al saludar o celebrar y rebota al reírse. */
    let alt=0,apl=quiet?0:.014*Math.sin(t*1.8);const s=(ahora-salto)/1000;
    if(!quiet&&s>=0&&s<.62){if(s<.1)apl=.12*Math.sin(Math.PI*s/.1);else if(s<.5){alt=.3*Math.sin(Math.PI*(s-.1)/.4);apl=-.07*Math.sin(Math.PI*(s-.1)/.4)}else apl=.1*Math.sin(Math.PI*(s-.5)/.12)}
    if(!quiet)alt+=act.risa*.045*Math.abs(Math.sin(t*10));
+   if(baila){alt+=.055*Math.abs(Math.sin(pulso));apl+=.04*Math.max(0,-Math.cos(2*pulso))}
+   if(ocioso)apl=.035*Math.sin(t*1.1);
    act.altura=alt;act.aplasta=apl;
    /* Parpadea cada 2 a 5,5 s, a veces dos veces; el guiño cierra solo un ojo. */
    if(!quiet&&ahora>=proxParp){parpDesde=ahora;doble=!doble&&Math.random()<.25;proxParp=ahora+(doble?220:2000+Math.random()*3500)}
@@ -1056,7 +1097,9 @@ void main(){
    const pg=(ahora-guinoDesde)/420,guino=pg>=0&&pg<1?Math.sin(Math.PI*pg)**.5:0;
    act.pi=Math.max(parp,act.sonrisa);act.pd=Math.max(parp,act.sonrisa,guino);
    /* La punta de la bufanda y el cascabel cuelgan con resorte: se quedan atrás cuando gira, salta o se ladea. */
-   const giro=act.mirarX*.32,vAlt=(alt-prevAlt)/dt,vGiro=(giro-prevGiro)/dt;prevAlt=alt;prevGiro=giro;
+   /* Al celebrar da una vuelta completa sobre sí mismo. */
+   const sg=quiet?-1:(ahora-giroDesde)/900,vuelta=sg>0&&sg<1?6.2832*sg*sg*(3-2*sg):0;
+   const giro=act.mirarX*.32+vuelta,vAlt=(alt-prevAlt)/dt,vGiro=(giro-prevGiro)/dt;prevAlt=alt;prevGiro=giro;
    if(quiet){pom.x=-act.inclina*.8;pom.y=0}
    else{const tx=-act.inclina*.8-giro*.25-vGiro*.06+.025*Math.sin(t*1.4),ty=-vAlt*.12+.01*Math.sin(t*2.3);
     pom.vx+=((tx-pom.x)*70-pom.vx*6)*dt;pom.vy+=((ty-pom.y)*70-pom.vy*6)*dt;pom.x=lim(pom.x+pom.vx*dt,-.2,.2);pom.y=lim(pom.y+pom.vy*dt,-.2,.15)}
@@ -1065,7 +1108,7 @@ void main(){
    gl.uniform2f(U.uMirar,act.mirarX,act.mirarY);gl.uniform2f(U.uParpadeo,act.pi,act.pd);
    gl.uniform2f(U.uBrazos,act.brazoI,act.brazoD);gl.uniform2f(U.uAdelante,act.adelI,act.adelD);gl.uniform2f(U.uPompon,pom.x,pom.y);
    gl.uniform1f(U.uAltura,act.altura);gl.uniform1f(U.uGiro,giro);gl.uniform1f(U.uCabeceo,act.mirarY*.12);gl.uniform1f(U.uInclina,act.inclina);
-   gl.uniform1f(U.uAplasta,act.aplasta);gl.uniform1f(U.uBoca,act.boca);gl.uniform1f(U.uRisa,act.risa);gl.uniform1f(U.uCejas,act.cejas);gl.uniform1f(U.uRegalo,act.regalo);gl.uniform1f(U.uBrillo,quiet?act.brillo:act.brillo*(1+.1*Math.sin(t*3.2))+act.risa*.12*Math.sin(t*23));
+   gl.uniform1f(U.uAplasta,act.aplasta);gl.uniform1f(U.uBoca,act.boca);gl.uniform1f(U.uRisa,act.risa);gl.uniform1f(U.uCejas,act.cejas);gl.uniform1f(U.uRegalo,act.regalo);gl.uniform1f(U.uFiesta,act.fiesta);gl.uniform1f(U.uBrillo,quiet?act.brillo:act.brillo*(1+.1*Math.sin(t*3.2))+act.risa*.12*Math.sin(t*23));
    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,3);
   }
   /* Bucle: se pausa con la pestaña oculta, fuera de pantalla o con un diálogo abierto; en reposo, 30 cuadros por segundo.
@@ -1078,7 +1121,7 @@ void main(){
    if(ahora-revisa>1500){revisa=ahora;
     if(ema>24&&calidad>.5){calidad*=.82;cambio=ahora;medir()}
     else if(ema<18&&calidad<1&&ahora-cambio>5000){calidad=Math.min(1,calidad*1.12);cambio=ahora;medir()}}
-   if(animo==="reposo"&&ahora-salto>800&&ahora-ultimo<31)return;
+   if(animo==="reposo"&&!bailaba&&ahora-salto>800&&ahora-giroDesde>1000&&ahora-ultimo<31)return;
    pintar(ahora)}
   const unaVez=()=>requestAnimationFrame(pintar);
   if(quiet)unaVez();else cuadro=requestAnimationFrame(bucle);
@@ -1090,13 +1133,15 @@ void main(){
   /* Lo que dice en el globo. */
   const FRASES={saluda:["<b>¡Feliz Navidad!</b>","¿Ya elegiste<br>tus 3 regalos?","¡Hola, familia Brown!","Toca tu nombre<br>y pide algo bonito.","Mi nariz brilla<br>de tanta Navidad."],
    risa:["<b>¡Ji, ji, ji!</b>","<b>¡Ji, ji!</b>¡Me haces cosquillas!","<b>¡Ji, ji, ji!</b>¡Qué buena familia!"],
-   feliz:["<b>¡Bravo!</b>¡A la lista de regalos!"],guino:["Psst… guardo<br>todos los secretos."]};
-  const DUR={saluda:2800,risa:2600,feliz:3600,guino:1400};
+   feliz:["<b>¡Bravo!</b>¡A la lista de regalos!"],guino:["Psst… guardo<br>todos los secretos."],gira:["<b>¡Uiii!</b>","¡Mira cómo giro!"]};
+  const DUR={saluda:2800,risa:2600,feliz:3600,guino:1400,gira:1900};
   let tg;
   function decir(html,ms){globo.innerHTML=html;globo.classList.add("ver");clearTimeout(tg);tg=setTimeout(()=>globo.classList.remove("ver"),ms)}
   mascota=(a,texto)=>{if(perdido)return;const ahora=performance.now();
    animo=a;hasta=ahora+DUR[a];
-   if(a==="saluda"||a==="feliz")salto=ahora;
+   if(a==="saluda"||a==="feliz"||a==="gira")salto=ahora;
+   if(a==="feliz"||a==="gira")giroDesde=ahora+(a==="gira"?100:500);
+   actividad=ahora;dormido=false;
    if(a==="guino")guinoDesde=ahora+250;
    if(a==="risa"||a==="feliz"){caja.classList.remove("jo");void caja.offsetWidth;caja.classList.add("jo")}
    const fr=FRASES[a];decir(texto||fr[Math.floor(Math.random()*fr.length)],DUR[a]+900);
@@ -1107,8 +1152,10 @@ void main(){
    for(let i=0;i<26;i++){const a=Math.random()*6.283,v=Math.random()*3.5+1.5;bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.5,r:Math.random()*6.28,vr:Math.random()*.2-.1,w:Math.random()*8+6,h:0,c:i%3?"#ffd75e":"#fff6d6",l:Math.random()*40+60,k:3})}
    arranca()});
   /* De vez en cuando, solo: saluda, guiña o se ríe. */
-  (function solo(){setTimeout(()=>{if(!document.hidden&&visible&&animo==="reposo"&&!dlg.open&&!vdlg.open){const z=Math.random();mascota(z<.5?"saluda":z<.75?"guino":"risa")}solo()},12000+Math.random()*9000)})();
- }
+  (function solo(){setTimeout(()=>{if(!document.hidden&&visible&&animo==="reposo"&&!dormido&&!bailaba&&!dlg.open&&!vdlg.open){const z=Math.random();mascota(z<.4?"saluda":z<.6?"guino":z<.8?"risa":"gira")}solo()},12000+Math.random()*9000)})();
+  /* Cualquier movimiento lo despierta, con un saltito de susto. */
+  const despierta=()=>{actividad=performance.now();if(dormido){dormido=false;mascota("saluda","<b>¡Ay!</b>Me quedé dormido…")}};
+  for(const ev of ["pointermove","pointerdown","keydown","scroll","touchstart"])addEventListener(ev,despierta,{passive:true}); }
 }
 
 /* ---------- Música: campanas ---------- */
