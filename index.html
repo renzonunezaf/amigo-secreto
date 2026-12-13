@@ -78,10 +78,12 @@ h1{font-size:clamp(50px,9vw,112px);font-weight:800;letter-spacing:-.015em;backgr
 .prog{margin-top:26px}
 .prog p{margin:0 0 10px;font-weight:700;color:#e6eefb;font-size:17px}
 .prog p strong{color:var(--oro);font:800 26px/1 Fraunces,serif;font-style:italic}
-#bolas{display:flex;flex-wrap:wrap;gap:8px;max-width:520px}
-.bola{position:relative;width:40px;height:40px;border-radius:50%;border:2px dashed #ffffff4d;background:#ffffff0f;color:#cbd8ee;font:800 16px/1 Fraunces,serif;font-style:italic;cursor:pointer;transition:transform .2s,background .4s,border-color .4s;padding:0}
-.bola:hover{transform:translateY(-3px) scale(1.08)}
-.bola.on{border:0;color:#fff;background:radial-gradient(circle at 32% 28%,#ffffffc4 0 8%,transparent 10%),radial-gradient(circle at 62% 72%,#0000003b,transparent 60%),var(--c);box-shadow:0 0 14px 2px color-mix(in srgb,var(--c) 70%,transparent);animation:late 2.6s ease-in-out infinite;animation-delay:calc(var(--i)*-.37s)}
+#bolas{display:flex;flex-wrap:wrap;gap:7px;max-width:600px}
+.bola{position:relative;display:inline-flex;align-items:baseline;gap:1px;height:34px;padding:0 12px 0 10px;border-radius:999px;border:1.500px dashed #ffffff4d;background:#ffffff0f;color:#cbd8ee;font:700 13px/34px Nunito,system-ui,sans-serif;white-space:nowrap;cursor:pointer;transition:transform .2s,background .4s,border-color .4s,color .4s}
+.bola b{font:italic 800 21px/1 Fraunces,Georgia,serif;margin-right:1px}
+.bola i{font-style:normal;opacity:.85;margin-right:4px}
+.bola:hover{transform:translateY(-2px);border-color:#ffffff99;color:#fff}
+.bola.on{border:1.500px solid transparent;color:#fff;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 82%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 80%,#000));box-shadow:0 0 14px 2px color-mix(in srgb,var(--c) 70%,transparent);animation:late 2.6s ease-in-out infinite;animation-delay:calc(var(--i)*-.37s)}
 @keyframes late{0%,100%{box-shadow:0 0 10px 1px color-mix(in srgb,var(--c) 55%,transparent)}50%{box-shadow:0 0 20px 5px color-mix(in srgb,var(--c) 85%,transparent)}}
 
 /* Árbol */
@@ -453,6 +455,8 @@ function card([id,n],k){
  const list=g.length?`<ul>${g.map((x,j)=>`<li><b>${j+1}</b><span>${esc(x.t)}</span>${x.n?`<small>${esc(x.n)}</small>`:""}${safe(x.u)?`<a href="${esc(x.u)}" target="_blank" rel="noopener">Ver ejemplo</a>`:""}</li>`).join("")}</ul>`:`<p class="empty">${CAJA}Todavía no elige sus regalos</p>`;
  return `<article class="card${ok?" ok":""}" style="--c:${C[i%C.length]};--i:${k}"><span class="sh"></span><span class="acebo"></span><header class="cb"><span class="av">${esc(ini(n))}</span><div class="cn"><h3>${esc(n)}${id===yo?'<span class="tu">Tú</span>':""}</h3><span class="st">${st}</span></div>${av}</header><div class="cc">${list}<button class="go" type="button" data-id="${id}">${CAJA}${g.length?"Cambiar mis deseos":"Elegir mis regalos"}</button></div></article>`;
 }
+/* «Tía Gloria» → «Tía» pequeño + «G» grande + «loria» pequeño */
+function chip(n){const w=n.split(" "),u=w.pop();return (w.length?`<i>${esc(w.join(" "))}</i>`:"")+`<b>${esc(u[0])}</b>${esc(u.slice(1))}`}
 function render(){
  const sig=JSON.stringify([P.map(p=>gifts(p[0])),filtro,mode,yo]);
  if(sig===last)return;last=sig;
@@ -462,7 +466,7 @@ function render(){
  if(mode!=="loading"&&primera){primera=false;tab.classList.add("ini");setTimeout(()=>tab.classList.remove("ini"),2200)}
  tab.innerHTML=lista.map(card).join("")||`<p class="empty" style="grid-column:1/-1;justify-content:center;background:#fffdf8;padding:22px">${filtro==="listos"?"Todavía nadie completó su lista.":"¡Todos ya eligieron sus regalos!"}</p>`;
  let done=0;
- $("#bolas").innerHTML=P.map(([id,n],i)=>{const ok=gifts(id).length>=3;if(ok)done++;return `<button type="button" class="bola${ok?" on":""}" data-id="${id}" style="--c:${C[i%C.length]};--i:${i}" title="${esc(n)}" aria-label="${esc(n)}${ok?": ya eligió":": falta"}">${esc(ini(n))}</button>`}).join("");
+ $("#bolas").innerHTML=P.map(([id,n],i)=>{const ok=gifts(id).length>=3;if(ok)done++;return `<button type="button" class="bola${ok?" on":""}" data-id="${id}" style="--c:${C[i%C.length]};--i:${i}" aria-label="${esc(n)}${ok?": ya eligió":": falta"}">${chip(n)}</button>`}).join("");
  $("#conteo").innerHTML=mode==="loading"?"Cargando la lista…":done===P.length?"<strong>¡Todos</strong> ya eligieron sus regalos!":`<strong>${done}</strong> de ${P.length} ya eligieron sus regalos`;
 }
 document.querySelectorAll(".filtros button").forEach(b=>b.addEventListener("click",()=>{
@@ -548,7 +552,7 @@ setInterval(()=>{if(!document.hidden&&!dlg.open)cargar()},20000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)cargar()});
 
 /* ---------- Versión: si se publicó una más nueva, la página se recarga sola ---------- */
-const V="20261212-235230";
+const V="20261212-235934";
 async function version(){
  try{
   const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;
