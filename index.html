@@ -300,6 +300,7 @@ dialog::backdrop{background:#030d08d9;backdrop-filter:blur(3px)}
  </div>
 </footer>
 
+<audio id="cancion" src="musica/villancico.mp3" loop preload="none"></audio>
 <button id="musica" type="button" aria-pressed="false" aria-label="Música navideña">
  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.500a1.600 1.600 0 0 1 1.600 1.600v.5A6.500 6.500 0 0 1 18.500 11v4.200l1.700 2.300c.4.600 0 1.500-.8 1.500H4.600c-.8 0-1.200-.9-.8-1.500l1.700-2.300V11a6.500 6.500 0 0 1 4.900-6.400v-.5A1.600 1.600 0 0 1 12 2.500z"/><circle cx="12" cy="21" r="1.800"/></svg>
  <span>Música</span>
@@ -544,9 +545,26 @@ function tocar(){if(!sonando||!ctx())return;const b=.3,t0=ac.currentTime+.08;let
  for(let q=t0;q<t-.01;q+=b){cascabel(q,.55);cascabel(q+b/2,.2)}
  loopT=setTimeout(tocar,(t-ac.currentTime+1.1)*1000)}
 function campanitas(){if(!ctx())return;const t=ac.currentTime+.02;[1046.5,1318.5,1568,2093].forEach((f,i)=>campana(f,t+i*.11,1.1,.8))}
-$("#musica").addEventListener("click",()=>{sonando=!sonando;$("#musica").setAttribute("aria-pressed",sonando);
- if(sonando){if(!ctx()){sonando=false;return}master.gain.cancelScheduledValues(ac.currentTime);master.gain.setValueAtTime(.16,ac.currentTime);tocar()}
- else{clearTimeout(loopT);if(ac){master.gain.setTargetAtTime(0,ac.currentTime,.08);const old=ac;ac=null;master=null;ruido=null;setTimeout(()=>old.close(),600)}}});
+const cancion=$("#cancion"),bm=$("#musica");let usaCancion=true,activa=false,manual=false;
+cancion.volume=.55;
+async function sonar(){
+ const listo=ctx()?ac.resume().catch(()=>{}):null;      /* dentro del toque, para que el navegador lo permita */
+ if(usaCancion){try{await cancion.play();return true}catch(e){if(e.name==="NotAllowedError")return false;usaCancion=false}}
+ if(!ac)return false;
+ await Promise.race([listo,new Promise(r=>setTimeout(r,400))]);
+ if(!ac||ac.state!=="running")return false;
+ if(!sonando){sonando=true;master.gain.cancelScheduledValues(ac.currentTime);master.gain.setValueAtTime(.16,ac.currentTime);tocar()}
+ return true}
+function callar(){cancion.pause();if(sonando){sonando=false;clearTimeout(loopT);if(ac){master.gain.setTargetAtTime(0,ac.currentTime,.08);const old=ac;ac=null;master=null;ruido=null;setTimeout(()=>old.close(),600)}}}
+async function enciende(){const ok=await sonar();activa=ok;bm.setAttribute("aria-pressed",ok);return ok}
+function apaga(){activa=false;callar();bm.setAttribute("aria-pressed","false")}
+bm.addEventListener("click",()=>{if(activa){manual=true;apaga()}else{manual=false;enciende()}});
+document.addEventListener("visibilitychange",()=>{if(!activa)return;document.hidden?callar():sonar()});
+/* Al entrar: suena sola si el navegador lo permite; si no, con el primer toque en la página. */
+enciende().then(ok=>{if(ok||manual)return;const ev=["pointerdown","pointerup","touchend","click","keydown"];
+ const fin=()=>ev.forEach(x=>removeEventListener(x,go,true));
+ const go=e=>{if(manual||activa)return fin();if(e.target.closest&&e.target.closest("#musica"))return;enciende().then(o=>{if(o)fin()})};
+ ev.forEach(x=>addEventListener(x,go,true))});
 }
 </script>
 </body>
