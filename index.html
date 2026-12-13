@@ -176,6 +176,9 @@ h1{font-size:clamp(50px,9vw,112px);font-weight:800;letter-spacing:-.015em;backgr
 .alt{min-height:40px;padding:0 12px;border:0;border-radius:10px;background:none;display:flex;align-items:center;justify-content:center;gap:7px;color:color-mix(in srgb,var(--c) 78%,#000);font-weight:800;font-size:14.500px;cursor:pointer;transition:background .18s}
 .alt:hover{background:color-mix(in srgb,var(--c) 10%,#fff)}
 .alt svg{width:17px;height:17px;flex:none}
+.ter{min-height:34px;padding:0 10px;border:0;background:none;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--gris);font-weight:700;font-size:13px;cursor:pointer;border-radius:8px}
+.ter:hover{color:var(--tinta);background:#f3ecdd}
+.ter svg{width:14px;height:14px;flex:none}
 .qb{display:flex;align-items:center;gap:9px;flex-wrap:wrap;width:100%;padding:10px 12px;border-radius:12px;border:1.500px dashed color-mix(in srgb,var(--c) 30%,#e8dfcc);background:color-mix(in srgb,var(--c) 5%,#fffdf8);color:var(--tinta);font-weight:700;font-size:14.500px;text-align:left;cursor:pointer;transition:border-color .18s,background .18s}
 .qb:hover{border-color:color-mix(in srgb,var(--c) 55%,#fff);background:color-mix(in srgb,var(--c) 9%,#fffdf8)}
 .qb svg{width:19px;height:19px;flex:none;color:color-mix(in srgb,var(--c) 80%,#000)}
@@ -549,9 +552,10 @@ function card([id,n],k){
  const av=`<span class="pts" role="img" aria-label="${g.length} de 3 regalos elegidos" title="${g.length} de 3 regalos elegidos">${[0,1,2].map(j=>`<svg viewBox="0 0 20 24"${j<g.length?' class="on"':""}>${MEDIA}</svg>`).join("")}</span>`;
  const list=g.length?`<ul>${g.map((x,j)=>`<li><b>${j+1}</b><span>${esc(x.t)}</span>${x.n?`<small>${esc(x.n)}</small>`:""}${safe(x.u)?`<a href="${esc(x.u)}" target="_blank" rel="noopener">Ver ejemplo</a>`:textoLink(x.u)?`<small>${esc(textoLink(x.u))}</small>`:""}</li>`).join("")}</ul>`:`<p class="empty">${CAJA}Todavía no elige sus regalos</p>`;
  const qb=qs.length?`<button class="qb" type="button" data-ver="${id}">${BURBUJA}${qs.length} ${qs.length===1?"pregunta":"preguntas"}${pe?`<em>${pe} sin responder</em>`:""}</button>`:"";
+ const preg=`<button class="alt" type="button" data-ver="${id}" data-preg="1">${BURBUJA}Preguntar en secreto</button>`;
  const acc=g.length
-  ?`<button class="go" type="button" data-ver="${id}">${OJO}Ver lista y preguntar</button><button class="alt" type="button" data-id="${id}">${LAPIZ}Cambiar mis deseos</button>`
-  :`<button class="go" type="button" data-id="${id}">${CAJA}Elegir mis regalos</button><button class="alt" type="button" data-ver="${id}">${BURBUJA}Preguntar en secreto</button>`;
+  ?`<button class="go" type="button" data-ver="${id}">${OJO}Ver su lista</button>${preg}<button class="ter" type="button" data-id="${id}">${LAPIZ}¿Eres ${esc(n)}? Cambia tus deseos</button>`
+  :`<button class="go" type="button" data-id="${id}">${CAJA}Elegir mis regalos</button>${preg}`;
  return `<article class="card${ok?" ok":""}" style="--c:${C[i%C.length]};--i:${k}"><span class="sh"></span><span class="acebo"></span><header class="cb"><span class="av">${esc(ini(n))}</span><div class="cn"><h3>${esc(n)}${id===yo?'<span class="tu">Tú</span>':""}</h3><span class="st">${st}</span></div>${av}</header><div class="cc">${list}${qb}<div class="acc">${acc}</div></div></article>`;
 }
 /* «Tía Gloria» → «Tía» pequeño + «G» grande + «loria» pequeño */
@@ -601,7 +605,7 @@ function abrir(id){
  if(matchMedia("(min-width:801px)").matches)$("#t0").focus();
 }
 document.addEventListener("click",e=>{const b=e.target.closest("button[data-id],button[data-ver],#toast[data-ver]");if(!b)return;
- if(b.dataset.ver){if(b.id==="toast")b.classList.remove("show");ver(b.dataset.ver)}else{if(vdlg.open)vdlg.close();abrir(b.dataset.id)}});
+ if(b.dataset.ver){if(b.id==="toast")b.classList.remove("show");ver(b.dataset.ver,!!b.dataset.preg)}else{if(vdlg.open)vdlg.close();abrir(b.dataset.id)}});
 $("#cerrar").addEventListener("click",()=>dlg.close());
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 dlg.addEventListener("close",()=>cargar());
@@ -661,11 +665,12 @@ function pintarVista(){
   ?`<button class="alt" type="button" data-id="${id}">${LAPIZ}¿Eres ${esc(n)}? Cambia tus deseos</button>`
   :`<button class="pri" type="button" data-id="${id}">${CAJA}Soy ${esc(n)}: elegir mis regalos</button>`;
 }
-function ver(id){
+function ver(id,preguntar){
  vid=id;const n=nameOf(id);
  vdlg.style.setProperty("--c",colorOf(id));$("#vname").textContent=n;$("#vorn").textContent=ini(n);
  hilo.innerHTML="";qtexto.value="";$("#qcont").textContent="0/300";qsay("");
  pintarVista();vdlg.showModal();vdlg.scrollTop=0;
+ if(preguntar)setTimeout(()=>{qfrm.scrollIntoView({behavior:quiet?"auto":"smooth",block:"center"});qtexto.focus({preventScroll:true})},350);
 }
 $("#vcerrar").addEventListener("click",()=>vdlg.close());
 vdlg.addEventListener("click",e=>{if(e.target===vdlg)vdlg.close()});
@@ -720,7 +725,7 @@ setInterval(()=>{if(!document.hidden&&!dlg.open&&!vdlg.open)cargar()},20000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)cargar()});
 
 /* ---------- Versión: si se publicó una más nueva, la página se recarga sola ---------- */
-const V="20261213-001211";
+const V="20261213-001517";
 async function version(){
  try{
   const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;
