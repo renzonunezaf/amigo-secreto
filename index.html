@@ -276,8 +276,8 @@ dialog::backdrop{background:#030d08d9;backdrop-filter:blur(3px)}
 .qw svg{width:16px;height:16px}
 .qq,.qa{max-width:88%;padding:11px 15px;font-size:15.500px;font-weight:600;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
 .qq{justify-self:start;background:#fff;border-radius:18px 18px 18px 5px;box-shadow:0 0 0 1px #eadfc9,0 6px 14px -10px #6b55204d}
-.qa{justify-self:end;color:#fff;border-radius:18px 18px 5px 18px;background:linear-gradient(150deg,color-mix(in srgb,var(--c) 88%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 82%,#000));box-shadow:0 8px 16px -10px color-mix(in srgb,var(--c) 80%,#000)}
-.qa .qw{color:#ffffffd9;margin-bottom:3px}
+.qa{justify-self:end;color:var(--tinta);border-radius:18px 18px 5px 18px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 13%,#fff),color-mix(in srgb,var(--c) 22%,#fff));box-shadow:inset 0 0 0 1.500px color-mix(in srgb,var(--c) 30%,#fff),0 6px 14px -10px color-mix(in srgb,var(--c) 70%,#000)}
+.qa .qw{color:color-mix(in srgb,var(--c) 78%,#000);margin-bottom:3px}
 .qq .qw{margin-bottom:3px}
 .qr{justify-self:end;width:min(100%,88%);display:flex;gap:6px;padding:5px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1.500px color-mix(in srgb,var(--c) 28%,#eadfc9)}
 .qr input{flex:1;min-width:0;min-height:42px;border:0;background:none;padding:0 10px;font:600 16px Nunito,system-ui,sans-serif;color:var(--tinta);outline:none}
@@ -748,7 +748,7 @@ setInterval(()=>{if(!document.hidden&&!dlg.open&&!vdlg.open)cargar()},20000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)cargar()});
 
 /* ---------- Versión: si se publicó una más nueva, la página se recarga sola ---------- */
-const V="20261213-004806";
+const V="20261213-004926";
 async function version(){
  try{
   const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;
