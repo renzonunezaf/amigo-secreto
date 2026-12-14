@@ -286,6 +286,30 @@ dialog::backdrop{background:#030d08d9;backdrop-filter:blur(3px)}
 .qr input{flex:1;min-width:0;min-height:42px;border:0;background:none;padding:0 10px;font:600 16px Nunito,system-ui,sans-serif;color:var(--tinta);outline:none}
 .qr button{flex:none;min-height:42px;padding:0 14px;border:0;border-radius:12px;font-weight:800;font-size:14.500px;color:#fff;cursor:pointer;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 94%,#fff),color-mix(in srgb,var(--c) 84%,#000))}
 .qr:focus-within{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--c) 60%,#fff),0 0 0 4px color-mix(in srgb,var(--c) 15%,transparent)}
+/* Reacciones con emojis animados (Noto Emoji de Google, CC BY 4.0) */
+.rx{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-self:end;justify-content:flex-end;max-width:100%;margin-top:1px}
+.rp,.radd{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 10px 0 6px;border:0;border-radius:999px;background:#fff;color:var(--tinta);font:800 13.500px/1 Nunito,system-ui,sans-serif;cursor:pointer;box-shadow:0 0 0 1px #eadfc9,0 4px 10px -8px #6b55204d;transition:transform .2s cubic-bezier(.2,.9,.3,1.4),box-shadow .2s,background .2s;-webkit-tap-highlight-color:transparent}
+.rp img{width:22px;height:22px;display:block}
+.rp:hover,.radd:hover{transform:translateY(-1px) scale(1.04)}
+.rp:active,.radd:active{transform:scale(.94)}
+.rp.yo{background:color-mix(in srgb,var(--c) 13%,#fff);color:color-mix(in srgb,var(--c) 80%,#000);box-shadow:inset 0 0 0 1.500px color-mix(in srgb,var(--c) 55%,#fff),0 4px 12px -8px color-mix(in srgb,var(--c) 80%,#000)}
+.rp.sube{animation:rpop .5s cubic-bezier(.2,.9,.3,1.5)}
+@keyframes rpop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.radd{width:32px;padding:0;justify-content:center;color:var(--gris)}
+.radd svg{width:19px;height:19px}
+.radd[aria-expanded="true"]{background:color-mix(in srgb,var(--c) 14%,#fff);color:color-mix(in srgb,var(--c) 80%,#000)}
+.rtray{position:absolute;right:0;bottom:calc(100% + 8px);z-index:5;display:flex;flex-wrap:wrap;justify-content:center;gap:2px;width:362px;max-width:calc(100vw - 40px);padding:6px;border-radius:24px;background:#fffdf8;box-shadow:0 0 0 1px #eadfc9,0 18px 40px -12px #3a2a0a80;transform-origin:90% 100%;animation:rtray .28s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes rtray{from{opacity:0;transform:translateY(8px) scale(.85)}}
+.rtray button{flex:none;width:42px;height:42px;display:grid;place-items:center;border:0;border-radius:14px;background:none;cursor:pointer;transition:transform .18s cubic-bezier(.2,.9,.3,1.5),background .18s;-webkit-tap-highlight-color:transparent}
+.rtray button:hover,.rtray button:focus-visible{transform:translateY(-5px) scale(1.25);background:color-mix(in srgb,var(--c) 10%,transparent);outline:none}
+.rtray button.yo{background:color-mix(in srgb,var(--c) 16%,transparent)}
+.rtray img{width:34px;height:34px;display:block;pointer-events:none}
+.rboom{position:absolute;right:20px;bottom:6px;width:56px;height:56px;pointer-events:none;z-index:6;animation:rboom 1.100s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes rboom{0%{opacity:0;transform:translateY(10px) scale(.4)}18%{opacity:1;transform:translateY(-14px) scale(1.25)}70%{opacity:1;transform:translateY(-46px) scale(1)}100%{opacity:0;transform:translateY(-70px) scale(.8)}}
+.rchispa{position:absolute;right:46px;bottom:30px;width:7px;height:7px;border-radius:50%;background:var(--k);pointer-events:none;z-index:6;animation:rchispa .8s ease-out forwards}
+@keyframes rchispa{from{opacity:1;transform:translate(0,0) scale(1)}to{opacity:0;transform:translate(var(--x),var(--y)) scale(.3)}}
+@media (max-width:430px){.rtray{gap:1px;padding:5px;width:321px;max-width:calc(100vw - 28px)}.rtray button{width:38px;height:38px;border-radius:12px}.rtray img{width:31px;height:31px}}
+@media (prefers-reduced-motion:reduce){.rp.sube,.rtray,.rboom,.rchispa{animation:none}.rboom,.rchispa{display:none}}
 .qespera{justify-self:end;margin:0;padding:7px 13px;border-radius:14px 14px 5px 14px;border:1.500px dashed color-mix(in srgb,var(--c) 30%,#e2d6bd);color:var(--gris);font-size:13.500px;font-weight:700;font-style:italic}
 .qsolo{margin:2px 0 0;display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:#fffdf8;color:var(--gris);font-size:13.500px;font-weight:600;line-height:1.45}
 .qsolo svg{flex:none;width:16px;height:16px;margin-top:2px}
@@ -678,6 +702,71 @@ $("#qideas").innerHTML=QIDEAS.map(x=>`<button type="button">${esc(x)}</button>`)
 $("#qenviar").innerHTML=ENVIAR+"Enviar en secreto";
 let vid=null;
 function qsay(t,ok){qmsg.textContent=t;qmsg.classList.toggle("bien",!!ok)}
+/* ---------- Reacciones ---------- */
+const EMO=[["corazon","Me encanta","#f04b5b"],["risa","Me da risa","#f7b733"],["enamorado","Me enamora","#ff6b8b"],["conmovido","Qué tierno","#f7c948"],["aplauso","Aplausos","#f7b733"],["regalo","Buen regalo","#e63946"],["secreto","Secretito","#8e7cc3"],["brillos","Brillante","#ffd166"]];
+const EK=new Set(EMO.map(e=>e[0])),R={};let rxOk=false;
+let disp="";try{disp=localStorage.getItem("as26-disp")||"";if(!/^[\w-]{8,64}$/.test(disp)){disp=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));localStorage.setItem("as26-disp",disp)}}catch(e){disp=disp||"x"+Math.random().toString(36).slice(2,12)}
+const CARITA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.400 13.400A8.500 8.500 0 1 1 13 3.600"/><path d="M8.500 14.500a4.500 4.500 0 0 0 6.500 .4"/><circle cx="9" cy="10" r=".9" fill="currentColor"/><circle cx="14.500" cy="10" r=".9" fill="currentColor"/><path d="M19 2.500v6M16 5.500h6"/></svg>';
+const emoImg=(k,px)=>`<img src="img/emoji/${k}-0.webp" data-anim="img/emoji/${k}.webp" width="80" height="80" alt="" style="width:${px}px;height:${px}px" draggable="false">`;
+function rxRow(q){
+ if(!rxOk)return"";
+ const rs=R[q.id]||[],cnt={},mine=new Set();
+ rs.forEach(r=>{cnt[r.emoji]=(cnt[r.emoji]||0)+1;if(r.quien===disp)mine.add(r.emoji)});
+ return `<div class="rx" data-q="${esc(q.id)}">${EMO.filter(e=>cnt[e[0]]).map(([k,n])=>`<button type="button" class="rp${mine.has(k)?" yo":""}" data-e="${k}" aria-pressed="${mine.has(k)}" title="${n}" aria-label="${n}: ${cnt[k]}${mine.has(k)?" (incluye la tuya)":""}">${emoImg(k,22)}<span>${cnt[k]}</span></button>`).join("")}<button type="button" class="radd" aria-label="Reaccionar con un emoji" title="Reaccionar" aria-expanded="false">${CARITA}</button></div>`;
+}
+function cerrarTray(){hilo.querySelectorAll(".rtray").forEach(t=>t.remove());hilo.querySelectorAll(".radd[aria-expanded=true]").forEach(b=>b.setAttribute("aria-expanded","false"))}
+function abrirTray(rx){
+ const b=rx.querySelector(".radd"),abierta=b.getAttribute("aria-expanded")==="true";cerrarTray();if(abierta)return;
+ const mine=new Set((R[rx.dataset.q]||[]).filter(r=>r.quien===disp).map(r=>r.emoji));
+ const t=document.createElement("div");t.className="rtray";t.setAttribute("role","menu");
+ t.innerHTML=EMO.map(([k,n])=>`<button type="button" role="menuitem" data-e="${k}" title="${n}" aria-label="${n}"${mine.has(k)?' class="yo"':""}>${emoImg(k,34)}</button>`).join("");
+ rx.appendChild(t);b.setAttribute("aria-expanded","true");
+ if(!quiet)t.querySelectorAll("img").forEach(i=>i.src=i.dataset.anim);
+ t.querySelector("button").focus({preventScroll:true});
+}
+function rxBoom(rx,k){
+ if(quiet)return;
+ const im=document.createElement("img");im.className="rboom";im.src=`img/emoji/${k}.webp`;im.alt="";rx.appendChild(im);
+ const col=(EMO.find(e=>e[0]===k)||[])[2]||"#ffd166";
+ for(let i=0;i<9;i++){const s=document.createElement("i");s.className="rchispa";const a=Math.PI*2*i/9+Math.random()*.5,d=34+Math.random()*26;
+  s.style.cssText=`--k:${i%3?col:"#ffd166"};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d-18}px`;rx.appendChild(s);setTimeout(()=>s.remove(),850)}
+ setTimeout(()=>im.remove(),1150);
+}
+function pintarRx(qid,nuevo){
+ const old=hilo.querySelector(`.rx[data-q="${CSS.escape(qid)}"]`);if(!old)return;
+ const tmp=document.createElement("div");tmp.innerHTML=rxRow({id:qid});const nx=tmp.firstElementChild;
+ old.querySelectorAll(".rboom,.rchispa").forEach(x=>nx.appendChild(x));old.replaceWith(nx);
+ if(nuevo){const p=nx.querySelector(`.rp[data-e="${nuevo}"]`);if(p){p.classList.add("sube");const i=p.querySelector("img");if(!quiet){i.src=i.dataset.anim;setTimeout(()=>{i.src=`img/emoji/${nuevo}-0.webp`},2600)}}}
+}
+const rxOcupado=new Set();
+async function reaccionar(qid,k){
+ if(!EK.has(k)||rxOcupado.has(qid+k))return;
+ const lista=R[qid]=R[qid]||[],ya=lista.some(r=>r.quien===disp&&r.emoji===k);
+ rxOcupado.add(qid+k);
+ if(ya)R[qid]=lista.filter(r=>!(r.quien===disp&&r.emoji===k));else lista.push({pregunta:qid,emoji:k,quien:disp});
+ pintarRx(qid,ya?null:k);if(!ya)rxBoom(hilo.querySelector(`.rx[data-q="${CSS.escape(qid)}"]`),k);
+ try{
+  const r=ya
+   ?await fetch(`${SB}/rest/v1/reacciones?pregunta=eq.${encodeURIComponent(qid)}&emoji=eq.${k}&quien=eq.${encodeURIComponent(disp)}`,{method:"DELETE",headers:{...H,Prefer:"return=minimal"}})
+   :await fetch(SB+"/rest/v1/reacciones",{method:"POST",headers:{...H,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({pregunta:qid,emoji:k,quien:disp})});
+  if(!r.ok&&r.status!==409)throw new Error(r.status);
+ }catch(err){
+  if(ya)(R[qid]=R[qid]||[]).push({pregunta:qid,emoji:k,quien:disp});else R[qid]=(R[qid]||[]).filter(r=>!(r.quien===disp&&r.emoji===k));
+  pintarRx(qid);qsay("No se pudo guardar tu reacción. Revisa tu internet.");
+ }finally{rxOcupado.delete(qid+k)}
+}
+hilo.addEventListener("click",e=>{
+ const rx=e.target.closest(".rx");if(!rx)return;
+ const add=e.target.closest(".radd");if(add){abrirTray(rx);return}
+ const b=e.target.closest(".rtray button,.rp");if(!b)return;
+ if(b.closest(".rtray"))cerrarTray();
+ reaccionar(rx.dataset.q,b.dataset.e);
+});
+hilo.addEventListener("keydown",e=>{if(e.key==="Escape"&&hilo.querySelector(".rtray")){e.preventDefault();e.stopPropagation();const b=e.target.closest(".rx")?.querySelector(".radd");cerrarTray();b?.focus()}});
+vdlg.addEventListener("cancel",e=>{if(hilo.querySelector(".rtray")){e.preventDefault();cerrarTray()}});
+vdlg.addEventListener("pointerdown",e=>{if(!e.target.closest(".rtray,.radd"))cerrarTray()});
+hilo.addEventListener("pointerover",e=>{const i=e.target.closest(".rp")?.querySelector("img");if(i&&!quiet&&e.pointerType==="mouse")i.src=i.dataset.anim});
+hilo.addEventListener("pointerout",e=>{const p=e.target.closest(".rp");if(p&&!p.contains(e.relatedTarget)&&!p.classList.contains("sube")){const i=p.querySelector("img");i.src=i.src.replace(/(\/[a-z]+)\.webp$/,"$1-0.webp")}});
 function pintarVista(){
  if(!vid)return;
  const id=vid,n=nameOf(id),g=gifts(id),qs=preguntas(id),pe=pend(id);
@@ -693,7 +782,7 @@ function pintarVista(){
    ?`<div class="qa"><span class="qw">${esc(n)} · ${esc(hace(q.respondida||q.creada))}</span>${esc(q.respuesta)}</div>`
    :id===yo
     ?`<form class="qr" data-q="${esc(q.id)}"><input maxlength="300" placeholder="Escribe tu respuesta" aria-label="Respuesta de ${esc(n)}"><button type="submit">Responder</button></form>`
-    :`<p class="qespera">Esperando la respuesta de ${esc(n)}…</p>`}</div>`).join("")
+    :`<p class="qespera">Esperando la respuesta de ${esc(n)}…</p>`}${rxRow(q)}</div>`).join("")
    +(pe&&id!==yo?`<p class="qsolo">${LAPIZ}<span>Solo ${esc(n)} puede responder, desde el teléfono o la computadora donde guardó su lista. ¿Eres ${esc(n)} y estás en otro? Toca el botón de abajo y guarda tu lista aquí; después podrás responder.</span></p>`:"")
    :`<p class="qvacio"><img src="img/reno2.webp" width="494" height="560" alt="">Aún no hay preguntas. Si te tocó ${esc(n)}, pregúntale lo que necesites para acertar.</p>`;
  }
@@ -744,8 +833,11 @@ function setMode(m){mode=m;$("#aviso").classList.toggle("show",m==="off");render
 async function cargar(){
  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),10000);
  try{
-  const [r,rq]=await Promise.all([fetch(SB+"/rest/v1/deseos?select=id,nombre,regalos",{headers:H,signal:ctl.signal,cache:"no-store"}),
-   fetch(SB+"/rest/v1/preguntas?select=id,para,texto,respuesta,creada,respondida&order=creada.asc",{headers:H,signal:ctl.signal,cache:"no-store"}).catch(()=>null)]);
+  const [r,rq,rr]=await Promise.all([fetch(SB+"/rest/v1/deseos?select=id,nombre,regalos",{headers:H,signal:ctl.signal,cache:"no-store"}),
+   fetch(SB+"/rest/v1/preguntas?select=id,para,texto,respuesta,creada,respondida&order=creada.asc",{headers:H,signal:ctl.signal,cache:"no-store"}).catch(()=>null),
+   fetch(SB+"/rest/v1/reacciones?select=pregunta,emoji,quien&order=creada.asc",{headers:H,signal:ctl.signal,cache:"no-store"}).catch(()=>null)]);
+  if(rr&&rr.ok){const xs=await rr.json();rxOk=true;for(const k in R)delete R[k];
+   if(Array.isArray(xs))xs.forEach(x=>{if(x&&typeof x.pregunta==="string"&&EK.has(x.emoji))(R[x.pregunta]=R[x.pregunta]||[]).push(x)})}
   if(!r.ok)throw new Error(r.status);
   const rows=await r.json();
   for(const k in store)delete store[k];
@@ -762,7 +854,7 @@ setInterval(()=>{if(!document.hidden&&!dlg.open&&!vdlg.open)cargar()},20000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)cargar()});
 
 /* ---------- Versión: si se publicó una más nueva, la página se recarga sola ---------- */
-const V="20261213-093125";
+const V="20261213-221508";
 async function version(){
  try{
   const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;
