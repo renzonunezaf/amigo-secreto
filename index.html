@@ -593,7 +593,6 @@ dialog::backdrop{background:#030d08d9;backdrop-filter:blur(3px)}
     <label for="qtexto" id="qlab"></label>
     <textarea id="qtexto" maxlength="300" rows="2" placeholder="Ej. ¿Qué talla de polo usas?"></textarea>
     <div class="qbtns" id="qbtns"></div>
-    <div class="chips" id="qideas"></div>
     <div id="qadj"></div>
     <div class="qrow"><span id="qcont">0/300</span><button type="submit" class="pri" id="qenviar"></button></div>
     <div id="qpk"></div>
@@ -810,8 +809,6 @@ let tt;function toast(t,id){const el=$("#toast");el.textContent=t;if(id)el.datas
 
 /* ---------- Ver la lista y preguntar en secreto ---------- */
 const vdlg=$("#vdlg"),hilo=$("#hilo"),qfrm=$("#qfrm"),qtexto=$("#qtexto"),qmsg=$("#qmsg");
-const QIDEAS=["¿Qué talla usas?","¿Qué color prefieres?","¿Tienes alguna tienda favorita?","¿Qué aroma te gusta?","¿Algo que NO te guste?"];
-$("#qideas").innerHTML=QIDEAS.map(x=>`<button type="button">${esc(x)}</button>`).join("");
 $("#qenviar").innerHTML=ENVIAR+"Enviar en secreto";
 let vid=null;
 function qsay(t,ok){qmsg.textContent=t;qmsg.classList.toggle("bien",!!ok)}
@@ -991,7 +988,6 @@ $("#vcerrar").addEventListener("click",()=>vdlg.close());
 vdlg.addEventListener("click",e=>{if(e.target===vdlg)vdlg.close()});
 vdlg.addEventListener("close",()=>{for(const [k,v] of NUEVO)if(v===vid)NUEVO.delete(k);vid=null;cargar();setTimeout(version,1500)});
 qtexto.addEventListener("input",()=>{$("#qcont").textContent=`${qtexto.value.length}/300`;qsay("")});
-$("#qideas").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;qtexto.value=b.textContent;qtexto.dispatchEvent(new Event("input"));qtexto.focus()});
 qfrm.addEventListener("submit",async e=>{
  e.preventDefault();
  const t=qtexto.value.trim(),m=medOk(qfrm.dataset.media)?qfrm.dataset.media:"";
@@ -1092,7 +1088,7 @@ setInterval(()=>{if(!document.hidden&&!dlg.open&&!vdlg.open)cargar()},20000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)cargar()});
 
 /* ---------- Versión: si se publicó una más nueva, la página se recarga sola ---------- */
-const V="20261214-140522";
+const V="20261214-141629";
 async function version(){
  try{
   const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;
